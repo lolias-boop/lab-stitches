@@ -45,24 +45,6 @@
       outline-offset:3px;
     }
 
-    .topbar{
-      background:var(--brown-dark);
-      color:#fff;
-      padding:12px 24px;
-      font-size:13px;
-    }
-
-    .topbar-inner{
-      max-width:1180px;
-      margin:auto;
-      display:flex;
-      gap:12px;
-      justify-content:space-between;
-      align-items:center;
-    }
-
-    .topbar a{opacity:.88}
-
     .hero{
       color:#fff;
       background:
@@ -81,15 +63,6 @@
       align-items:center;
     }
 
-    .eyebrow{
-      font-size:12px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:#f3cfaa;
-      font-weight:800;
-      margin:0 0 14px;
-    }
-
     h1{
       font-family:Georgia,"Times New Roman",serif;
       font-weight:500;
@@ -97,31 +70,7 @@
       line-height:1.05;
       font-size:clamp(42px,7vw,80px);
       max-width:780px;
-      margin:0 0 20px;
-    }
-
-    .hero-copy{
-      font-size:18px;
-      max-width:620px;
-      color:#f5e9de;
-      margin:0 0 28px;
-    }
-
-    .hero-badges{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      min-height:34px;
-      padding:6px 12px;
-      border:1px solid rgba(255,255,255,.2);
-      border-radius:999px;
-      background:rgba(255,255,255,.09);
-      font-size:13px;
+      margin:0;
     }
 
     .hero-art{
@@ -138,15 +87,6 @@
       width:100%;
       height:100%;
       display:block;
-    }
-
-    .hero-art-caption{
-      position:absolute;
-      bottom:16px;
-      left:18px;
-      right:18px;
-      font-size:12px;
-      color:#f3ddc9;
     }
 
     .toolbar-wrap{
@@ -226,12 +166,6 @@
       background:var(--brown);
       color:#fff;
       border-color:var(--brown);
-    }
-
-    .tab small{
-      opacity:.7;
-      font-weight:600;
-      margin-left:5px;
     }
 
     main{
@@ -440,10 +374,16 @@
       overflow:hidden;
     }
 
-    .figure-box svg{
+    .reference-image{
       width:100%;
       height:100%;
+      max-width:100%;
+      max-height:100%;
+      min-width:0;
+      min-height:0;
       display:block;
+      object-fit:contain;
+      background:#fbfaf7;
     }
 
     .figure-caption{
@@ -530,92 +470,19 @@
       margin-bottom:5px;
     }
 
-    .steps{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:12px;
-      margin:44px 0 0;
-    }
-
-    .step{
-      padding:18px;
-      border:1px solid var(--line);
-      background:rgba(255,253,250,.7);
-      border-radius:16px;
-    }
-
-    .step-index{
-      display:grid;
-      place-items:center;
-      width:28px;
-      height:28px;
-      border-radius:9px;
-      background:var(--brown);
-      color:#fff;
-      font-size:12px;
-      font-weight:900;
-      margin-bottom:12px;
-    }
-
-    .step h3{
-      font-size:15px;
-      margin:0 0 5px;
-    }
-
-    .step p{
-      font-size:13px;
-      color:var(--muted);
-      margin:0;
-    }
-
-    .sources{
-      border-top:1px solid var(--line);
-      max-width:1180px;
-      margin:0 auto;
-      padding:30px 24px 54px;
-      display:grid;
-      grid-template-columns:1.3fr 1fr;
-      gap:30px;
-    }
-
-    .sources h2{font-size:26px}
-
-    .sources p{
-      color:var(--muted);
-      font-size:13px;
-      margin:10px 0 0;
-    }
-
-    .source-list{
-      margin:0;
-      padding:0;
-      list-style:none;
-      display:grid;
-      gap:8px;
-    }
-
-    .source-list li{font-size:13px}
-
-    .source-list a{
-      color:var(--brown);
-      text-decoration:none;
-    }
-
-    .source-list a:hover{text-decoration:underline}
-
-    footer{
-      text-align:center;
-      padding:22px 24px;
-      border-top:1px solid var(--line);
-      color:var(--muted);
-      font-size:12px;
-    }
-
     @media(max-width:800px){
-      .hero-inner{grid-template-columns:1fr}
-      .hero-art{max-width:420px}
-      .grid{grid-template-columns:1fr}
-      .sources{grid-template-columns:1fr}
+      .hero-inner{
+        grid-template-columns:1fr;
+      }
+
+      .hero-art{
+        max-width:420px;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
       .section-head{
         align-items:flex-start;
         flex-direction:column;
@@ -624,33 +491,53 @@
     }
 
     @media(max-width:520px){
-      .topbar{padding:10px 16px}
-      .topbar-inner span{display:none}
-      .hero{padding:52px 16px 48px}
-      .hero-copy{font-size:16px}
+      .hero{
+        padding:52px 16px 48px;
+      }
+
       .toolbar-wrap,
-      main,
-      .sources{
+      main{
         padding-left:16px;
         padding-right:16px;
       }
-      .toolbar-wrap{margin-top:-20px}
-      .toolbar{padding:9px}
-      .search{min-width:100%}
+
+      .toolbar-wrap{
+        margin-top:-20px;
+      }
+
+      .toolbar{
+        padding:9px;
+      }
+
+      .search{
+        min-width:100%;
+      }
+
       .tab{
         flex:1;
         min-width:140px;
         font-size:13px;
         padding:11px 10px;
       }
-      .card-top{padding:18px 16px 10px}
-      .card-body{padding:0 16px 18px}
-      .card h3{font-size:22px}
-      .visuals{grid-template-columns:1fr 1fr}
-      .figure-box{height:112px}
-      .steps{
-        grid-template-columns:1fr;
-        margin-top:32px;
+
+      .card-top{
+        padding:18px 16px 10px;
+      }
+
+      .card-body{
+        padding:0 16px 18px;
+      }
+
+      .card h3{
+        font-size:22px;
+      }
+
+      .visuals{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .figure-box{
+        height:112px;
       }
     }
 
@@ -663,51 +550,52 @@
 </head>
 
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span>Учебный проект · технология изготовления одежды</span>
-      <a href="#sources">Источники и полезные ссылки ↘</a>
-    </div>
-  </div>
-
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <p class="eyebrow">3 лабораторные работы · интерактивный справочник</p>
         <h1>Стежок за<br>стежком</h1>
-        <p class="hero-copy">
-          Понятный путеводитель по ручным прямым, косым и машинным строчкам:
-          назначение, параметры, схема выполнения и видеоурок для каждого приёма.
-        </p>
-
-        <div class="hero-badges">
-          <span class="badge">21 вид строчки</span>
-          <span class="badge">Схемы в SVG</span>
-          <span class="badge">Видео внутри карточек</span>
-        </div>
       </div>
 
       <div class="hero-art" aria-label="Декоративная схема движения иглы">
         <svg viewBox="0 0 320 250" role="img" aria-label="Игла и нить над тканью">
-          <rect x="18" y="34" width="284" height="172" rx="18" fill="#f2e5d8" opacity=".96"/>
+          <rect x="18" y="34" width="284" height="172" rx="18"
+                fill="#f2e5d8" opacity=".96"/>
+
           <path d="M18 64H302M18 96H302M18 128H302M18 160H302M18 192H302"
                 stroke="#d6bca5" stroke-width="1" opacity=".7"/>
+
           <path d="M48 72 C80 112 86 60 115 100 S150 150 182 108 S225 58 264 101"
-                fill="none" stroke="#9e604a" stroke-width="5" stroke-linecap="round"/>
+                fill="none"
+                stroke="#9e604a"
+                stroke-width="5"
+                stroke-linecap="round"/>
+
           <path d="M48 72 C80 112 86 60 115 100 S150 150 182 108 S225 58 264 101"
-                fill="none" stroke="#f7dbc0" stroke-width="1.5"
-                stroke-dasharray="2 9" opacity=".75"/>
-          <path d="M218 27L184 142" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-          <path d="M218 27L184 142" stroke="#c9b9ab" stroke-width="2" stroke-linecap="round"/>
+                fill="none"
+                stroke="#f7dbc0"
+                stroke-width="1.5"
+                stroke-dasharray="2 9"
+                opacity=".75"/>
+
+          <path d="M218 27L184 142"
+                stroke="#fff"
+                stroke-width="5"
+                stroke-linecap="round"/>
+
+          <path d="M218 27L184 142"
+                stroke="#c9b9ab"
+                stroke-width="2"
+                stroke-linecap="round"/>
+
           <circle cx="183" cy="148" r="8" fill="#754d35"/>
           <circle cx="183" cy="148" r="3" fill="#f8e8dc"/>
-          <path d="M176 180c16 11 37 11 53 0"
-                fill="none" stroke="#754d35" stroke-width="3" stroke-linecap="round"/>
-        </svg>
 
-        <div class="hero-art-caption">
-          Схемы показывают путь иглы, а не масштаб ткани.
-        </div>
+          <path d="M176 180c16 11 37 11 53 0"
+                fill="none"
+                stroke="#754d35"
+                stroke-width="3"
+                stroke-linecap="round"/>
+        </svg>
       </div>
     </div>
   </header>
@@ -715,32 +603,34 @@
   <div class="toolbar-wrap">
     <div class="toolbar">
       <div class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-4-4"/>
         </svg>
 
-        <input id="search"
-               type="search"
-               placeholder="Найти стежок или его назначение…"
-               aria-label="Поиск по стежкам">
+        <input
+          id="search"
+          type="search"
+          placeholder="Найти стежок или его назначение…"
+          aria-label="Поиск по стежкам">
 
-        <button id="clearSearch"
-                class="clear-search"
-                aria-label="Очистить поиск">×</button>
+        <button
+          id="clearSearch"
+          class="clear-search"
+          aria-label="Очистить поиск">×</button>
       </div>
 
       <button class="tab active" data-tab="direct" type="button">
-        01 · Прямые <small>7</small>
+        Прямые
       </button>
 
       <button class="tab" data-tab="oblique" type="button">
-        02 · Косые <small>6</small>
+        Косые
       </button>
 
       <button class="tab" data-tab="machine" type="button">
-        03 · Машинные <small>8</small>
+        Машинные
       </button>
     </div>
   </div>
@@ -828,497 +718,250 @@
       <strong>Ничего не найдено</strong>
       Попробуйте другой запрос или очистите поиск.
     </div>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-index">01</div>
-        <h3>Подготовьте пробник</h3>
-        <p>
-          Возьмите лоскут похожей ткани и контрастную нить —
-          так легче увидеть ровность стежков.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-index">02</div>
-        <h3>Сверьтесь со схемой</h3>
-        <p>
-          Схема показывает направление иглы, а параметры —
-          рекомендуемый размер и плотность строчки.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-index">03</div>
-        <h3>Оцените результат</h3>
-        <p>
-          Проверьте, не стянута ли ткань, одинаков ли наклон
-          и подходит ли строчка назначению.
-        </p>
-      </div>
-    </div>
   </main>
 
-  <section class="sources" id="sources">
-    <div>
-      <p class="section-kicker">Для отчёта и подготовки</p>
-      <h2>Источники</h2>
-      <p>
-        Видео открываются с YouTube. Схемы и мини-иллюстрации нарисованы прямо
-        в HTML как SVG, поэтому сайт не зависит от локальных картинок
-        и нормально работает на GitHub Pages.
-      </p>
-    </div>
-
-    <ul class="source-list">
-      <li>
-        <a href="https://korfiati.ru/2017/01/ruchnyie-shvi/"
-           target="_blank" rel="noopener">
-          А. Корфиати — классификация ручных швов
-        </a>
-      </li>
-
-      <li>
-        <a href="https://burdastyle.ru/videouroki/ruchnye-shvy_32391/"
-           target="_blank" rel="noopener">
-          BurdaStyle — энциклопедия ручных швов
-        </a>
-      </li>
-
-      <li>
-        <a href="https://support.brother.com/g/b/faqend.aspx?c=ru&faqid=faqh00100758_003&lang=ru&prod=hf_inova16euk"
-           target="_blank" rel="noopener">
-          Brother — операции и видеоинструкции
-        </a>
-      </li>
-
-      <li>
-        <a href="https://www.youtube.com/watch?v=EGfRN0Jue2M"
-           target="_blank" rel="noopener">
-          YouTube — полный гид по ручным стежкам
-        </a>
-      </li>
-
-      <li>
-        <a href="https://www.youtube.com/watch?v=KQ6LkNiBiLw"
-           target="_blank" rel="noopener">
-          YouTube — базовые машинные строчки
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <footer>
-    Учебный справочник по швейному делу · готово для публикации на GitHub Pages
-  </footer>
-
   <script>
-    const video = (id, label, link = '') => ({ id, label, link });
+    const video = (id, label, link = '') => ({id, label, link});
 
     const data = {
       direct: [
         {
-          title: 'Смёточная строчка',
-          purpose: 'Временное соединение двух или нескольких деталей перед примеркой или машинной строчкой. После окончательной обработки удаляется.',
-          params: '15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
-          kind: 'baste',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+          title:'Смёточная строчка',
+          purpose:'Временное соединение двух или нескольких деталей перед примеркой или машинной строчкой. После окончательной обработки удаляется.',
+          params:'15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
+          photo:'Hand_sewing_stitches.jpg',
+          diagram:'Running_stitch.gif',
+          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
         },
         {
-          title: 'Намёточная строчка',
-          purpose: 'Временное соединение мелкой детали с крупной: кармана с полочкой, рукава с проймой или воротника с горловиной.',
-          params: '30–50 мм; стежки длинные, слабо затянутые.',
-          kind: 'baste-long',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+          title:'Намёточная строчка',
+          purpose:'Временное соединение мелкой детали с крупной: кармана с полочкой, рукава с проймой или воротника с горловиной.',
+          params:'30–50 мм; стежки длинные, слабо затянутые.',
+          photo:'Basting_(PSF).png',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
         },
         {
-          title: 'Замёточная строчка',
-          purpose: 'Временная фиксация подогнутого края: низа изделия, рукава, кармана или пояса перед утюжкой.',
-          params: '10–30 мм; прокладывается параллельно срезу.',
-          kind: 'tack',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+          title:'Замёточная строчка',
+          purpose:'Временная фиксация подогнутого края: низа изделия, рукава, кармана или пояса перед утюжкой.',
+          params:'10–30 мм; прокладывается параллельно срезу.',
+          photo:'Basted_fabric_right_side.jpg',
+          diagram:'Basting_(PSF).png',
+          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
         },
         {
-          title: 'Вымёточная строчка',
-          purpose: 'Фиксация вывернутых деталей и острого края лацкана, борта, воротника или манжеты перед влажно-тепловой обработкой.',
-          params: '5–10 мм; близко к краю, без припосадки.',
-          kind: 'edge',
-          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
+          title:'Вымёточная строчка',
+          purpose:'Фиксация вывернутых деталей и острого края лацкана, борта, воротника или манжеты перед влажно-тепловой обработкой.',
+          params:'5–10 мм; близко к краю, без припосадки.',
+          photo:'Backstitch_hem.jpg',
+          diagram:'Fig._57_Ladder_Hem-stitch.png',
+          video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
         },
         {
-          title: 'Копировальная строчка · силки',
-          purpose: 'Перенос контуров, вытачек, карманов и контрольных меток с одной детали на другую.',
-          params: '10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
-          kind: 'tailor',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+          title:'Копировальная строчка · силки',
+          purpose:'Перенос контуров, вытачек, карманов и контрольных меток с одной детали на другую.',
+          params:'10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
+          photo:'Basting_(PSF).png',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
         },
         {
-          title: 'Прямая ручная строчка',
-          purpose: 'Постоянное соединение деталей вручную на небольших участках, где машинная строчка недоступна или нужна особая аккуратность.',
-          params: '2–4 мм; стежки одинаковой длины, нить умеренно натянута.',
-          kind: 'running',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+          title:'Прямая ручная строчка',
+          purpose:'Постоянное соединение деталей вручную на небольших участках, где машинная строчка недоступна или нужна особая аккуратность.',
+          params:'2–4 мм; стежки одинаковой длины, нить умеренно натянута.',
+          photo:'Hand_Stitches_-_Straight_Stitch.png',
+          diagram:'Running_stitch.gif',
+          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
         },
         {
-          title: 'Шов «назад иголку»',
-          purpose: 'Прочная ручная строчка для соединения деталей, ремонта и декоративной отделки. По прочности близка к машинной.',
-          params: '2–4 мм; игла возвращается к концу предыдущего стежка.',
-          kind: 'back',
-          video: video('iB9Y2GNH-cA', 'Видео: шов «назад иголку»')
+          title:'Шов «назад иголку»',
+          purpose:'Прочная ручная строчка для соединения деталей, ремонта и декоративной отделки. По прочности близка к машинной.',
+          params:'2–4 мм; игла возвращается к концу предыдущего стежка.',
+          photo:'Backstitch_hem.jpg',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('iB9Y2GNH-cA','Видео: шов «назад иголку»')
         }
       ],
 
       oblique: [
         {
-          title: 'Косая намёточная строчка',
-          purpose: 'Временное соединение деталей, которым нужна более надёжная фиксация, чем при прямой намётке.',
-          params: '7–20 мм; наклон примерно 30° к линии строчки.',
-          kind: 'oblique-baste',
-          video: video('xvxqtc8thRg', 'Видео: базовые ручные швы')
+          title:'Косая намёточная строчка',
+          purpose:'Временное соединение деталей, которым нужна более надёжная фиксация, чем при прямой намётке.',
+          params:'7–20 мм; наклон примерно 30° к линии строчки.',
+          photo:'Hand_sewing_stitches.jpg',
+          diagram:'Merrow whip stitch.JPeG',
+          video:video('xvxqtc8thRg','Видео: базовые ручные швы')
         },
         {
-          title: 'Косая вымёточная строчка',
-          purpose: 'Удерживает край лацкана, борта, воротника или манжеты после выворачивания и не даёт ему смещаться при утюжке.',
-          params: '5–10 мм; одинаковый наклон и отступ от края.',
-          kind: 'oblique-edge',
-          video: video(
+          title:'Косая вымёточная строчка',
+          purpose:'Удерживает край лацкана, борта, воротника или манжеты после выворачивания и не даёт ему смещаться при утюжке.',
+          params:'5–10 мм; одинаковый наклон и отступ от края.',
+          photo:'Backstitch_hem.jpg',
+          diagram:'Fig._57_Ladder_Hem-stitch.png',
+          video:video(
             'zakruti',
             'Видео: как вымётывать косыми стежками',
             'https://zakruti.com/ru/fashion/modapractic/video-9241'
           )
         },
         {
-          title: 'Обмёточная строчка',
-          purpose: 'Предохраняет срезы от осыпания, когда нет оверлока. Может соединять кромки или оформлять открытый край.',
-          params: '5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
-          kind: 'overcast',
-          video: video('xvxqtc8thRg', 'Видео: обработка края вручную')
+          title:'Обмёточная строчка',
+          purpose:'Предохраняет срезы от осыпания, когда нет оверлока. Может соединять кромки или оформлять открытый край.',
+          params:'5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
+          photo:'Merrow whip stitch.JPeG',
+          diagram:'Button hole stitch.jpg',
+          video:video('xvxqtc8thRg','Видео: обработка края вручную')
         },
         {
-          title: 'Подшивочная строчка',
-          purpose: 'Закрепляет подогнутый край низа брюк, юбки, рукава или подкладки почти незаметными стежками.',
-          params: '3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
-          kind: 'blind',
-          video: video('xvxqtc8thRg', 'Видео: подшивочные и косые стежки')
+          title:'Подшивочная строчка',
+          purpose:'Закрепляет подогнутый край низа брюк, юбки, рукава или подкладки почти незаметными стежками.',
+          params:'3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
+          photo:'Fig._57_Ladder_Hem-stitch.png',
+          diagram:'Hand_sewing_stitches.jpg',
+          video:video('xvxqtc8thRg','Видео: подшивочные и косые стежки')
         },
         {
-          title: 'Стёганая строчка',
-          purpose: 'Соединяет основной материал с прокладкой или утеплителем и одновременно формирует рельефную поверхность.',
-          params: '5–10 мм; ряды параллельные или по рисунку.',
-          kind: 'quilting',
-          video: video('Hl-KgDqrILg', 'Видео: ручная стёжка')
+          title:'Стёганая строчка',
+          purpose:'Соединяет основной материал с прокладкой или утеплителем и одновременно формирует рельефную поверхность.',
+          params:'5–10 мм; ряды параллельные или по рисунку.',
+          photo:'Hand_sewing_stitches.jpg',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('Hl-KgDqrILg','Видео: ручная стёжка')
         },
         {
-          title: 'Штуковочная строчка',
-          purpose: 'Маскирует небольшие разрывы и соединяет края разреза так, чтобы восстановить рисунок и фактуру ткани.',
-          params: 'Очень мелкие косые стежки; нить в цвет ткани.',
-          kind: 'darning',
-          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
+          title:'Штуковочная строчка',
+          purpose:'Маскирует небольшие разрывы и соединяет края разреза так, чтобы восстановить рисунок и фактуру ткани.',
+          params:'Очень мелкие косые стежки; нить в цвет ткани.',
+          photo:'Basting_(PSF).png',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
         }
       ],
 
       machine: [
         {
-          title: 'Прямая машинная строчка',
-          purpose: 'Базовое стачивание неэластичных тканей: соединение деталей, рельефы, отстрочка и закрепление швов.',
-          params: 'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
-          kind: 'machine-straight',
-          video: video('KQ6LkNiBiLw', 'Видео: 10 базовых машинных швов')
+          title:'Прямая машинная строчка',
+          purpose:'Базовое стачивание неэластичных тканей: соединение деталей, рельефы, отстрочка и закрепление швов.',
+          params:'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
+          photo:'EB1911 Sewing Machine - lock stitch.jpg',
+          diagram:'Coser.PNG',
+          video:video('KQ6LkNiBiLw','Видео: 10 базовых машинных швов')
         },
         {
-          title: 'Зигзаг',
-          purpose: 'Обмётывание срезов, пришивание резинки, штопка и декоративная отделка. Помогает краю не осыпаться.',
-          params: 'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
-          kind: 'zigzag',
-          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и отделочный шов')
+          title:'Зигзаг',
+          purpose:'Обмётывание срезов, пришивание резинки, штопка и декоративная отделка. Помогает краю не осыпаться.',
+          params:'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
+          photo:'Coser.PNG',
+          diagram:'Coser.PNG',
+          video:video('t7d5LSEmerc','Видео: прямой, зигзаг и отделочный шов')
         },
         {
-          title: 'Тройная прямая',
-          purpose: 'Усиленный эластичный шов для шаговых и боковых швов, спортивной одежды и участков с нагрузкой.',
-          params: 'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
-          kind: 'triple',
-          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
+          title:'Тройная прямая',
+          purpose:'Усиленный эластичный шов для шаговых и боковых швов, спортивной одежды и участков с нагрузкой.',
+          params:'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
+          photo:'Hand_Stitches_-_Straight_Stitch.png',
+          diagram:'Hand_Stitches_-_Straight_Stitch.png',
+          video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
         },
         {
-          title: 'Имитация оверлока',
-          purpose: 'Одновременно стачивает и обмётывает срез. Подходит для трикотажа и обработки припусков на бытовой машине.',
-          params: 'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
-          kind: 'overlock',
-          video: video('KQ6LkNiBiLw', 'Видео: обработка срезов на машине')
+          title:'Имитация оверлока',
+          purpose:'Одновременно стачивает и обмётывает срез. Подходит для трикотажа и обработки припусков на бытовой машине.',
+          params:'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
+          photo:'Coser.PNG',
+          diagram:'Coverstitch-example.jpg',
+          video:video('KQ6LkNiBiLw','Видео: обработка срезов на машине')
         },
         {
-          title: 'Потайная строчка',
-          purpose: 'Подшивает низ изделия так, чтобы с лицевой стороны были видны только едва заметные точки захвата.',
-          params: 'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
-          kind: 'machine-blind',
-          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
+          title:'Потайная строчка',
+          purpose:'Подшивает низ изделия так, чтобы с лицевой стороны были видны только едва заметные точки захвата.',
+          params:'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
+          photo:'Coverstitch-example.jpg',
+          diagram:'Hand_sewing_stitches.jpg',
+          video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
         },
         {
-          title: 'Эластичная строчка',
-          purpose: 'Соединяет растяжимые материалы и не рвётся при движении. Используется в спортивной и бельевой одежде.',
-          params: 'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
-          kind: 'stretch',
-          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и эластичные швы')
+          title:'Эластичная строчка',
+          purpose:'Соединяет растяжимые материалы и не рвётся при движении. Используется в спортивной и бельевой одежде.',
+          params:'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
+          photo:'Decorative-coverstitch-example.jpg',
+          diagram:'Coser.PNG',
+          video:video('t7d5LSEmerc','Видео: прямой, зигзаг и эластичные швы')
         },
         {
-          title: 'Петля для пуговицы',
-          purpose: 'Создаёт аккуратное отверстие с закрепками для пуговицы. Размер выбирают по диаметру пуговицы.',
-          params: 'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
-          kind: 'buttonhole',
-          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
+          title:'Петля для пуговицы',
+          purpose:'Создаёт аккуратное отверстие с закрепками для пуговицы. Размер выбирают по диаметру пуговицы.',
+          params:'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
+          photo:'Button hole stitch.jpg',
+          diagram:'Bound buttonhole.jpg',
+          video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
         },
         {
-          title: 'Пришивание пуговицы',
-          purpose: 'Закрепляет пуговицу на машине с двумя или четырьмя отверстиями быстро и одинаково.',
-          params: 'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
-          kind: 'button',
-          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
+          title:'Пришивание пуговицы',
+          purpose:'Закрепляет пуговицу на машине с двумя или четырьмя отверстиями быстро и одинаково.',
+          params:'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
+          photo:'Bound buttonhole.jpg',
+          diagram:'Button hole stitch.jpg',
+          video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
         }
       ]
     };
 
-    function stitchSVG(kind){
-      const thread = '#a75f4d';
-      const dark = '#754d35';
-      const guide = '#c6aa92';
-      const machine = '#477c8a';
+    const commonsImages = {
+      'Running_stitch.gif':
+        'https://upload.wikimedia.org/wikipedia/commons/5/5a/Running_stitch.gif',
 
-      const line = (
-        x1,
-        y1,
-        x2,
-        y2,
-        color = thread,
-        width = 4,
-        dash = ''
-      ) =>
-        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
-          stroke="${color}" stroke-width="${width}" stroke-linecap="round"
-          ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; 
+      'Hand_sewing_stitches.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/f/fd/Hand_sewing_stitches.jpg',
 
-      const dots = [40,78,116,154,192,230,268]
-        .map(x => `<circle cx="${x}" cy="80" r="3" fill="${dark}"/>`)
-        .join('');
+      'Hand_Stitches_-_Straight_Stitch.png':
+        'https://upload.wikimedia.org/wikipedia/commons/b/bf/Hand_Stitches_-_Straight_Stitch.png',
 
-      let inner = '';
+      'Basting_(PSF).png':
+        'https://upload.wikimedia.org/wikipedia/commons/4/41/Basting_%28PSF%29.png',
 
-      if(kind === 'baste' || kind === 'baste-long' || kind === 'running'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[40,78,116,154,192,230,268]
-            .map(x => line(
-              x,80,
-              x + (kind === 'baste-long' ? 28 : 20),
-              80,
-              thread,4
-            ))
-            .join('')}
-          ${dots}
-        `;
-      }
+      'Backstitch_hem.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/c/c6/Backstitch_hem.jpg',
 
-      if(kind === 'tack'){
-        inner = `
-          ${line(32,62,288,62,guide,1,'4 6')}
-          ${line(32,98,288,98,guide,1,'4 6')}
-          ${[44,88,132,176,220,264]
-            .map(x => line(x,62,x,98,thread,4))
-            .join('')}
-        `;
-      }
+      'Basted_fabric_right_side.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/0/07/Basted_fabric_right_side.jpg',
 
-      if(kind === 'edge'){
-        inner = `
-          ${line(32,56,288,56,guide,1,'4 6')}
-          ${[42,76,110,144,178,212,246,280]
-            .map(x => line(x,56,x+15,91,thread,4))
-            .join('')}
-        `;
-      }
+      'Bound_buttonhole.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/e/e1/Bound_buttonhole.jpg',
 
-      if(kind === 'tailor'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[50,102,154,206,258]
-            .map(x =>
-              `<path d="M${x} 80 q15 -26 30 0"
-                fill="none" stroke="${thread}" stroke-width="4"
-                stroke-linecap="round"/>`
-            )
-            .join('')}
-        `;
-      }
+      'Button hole stitch.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/8/83/Button_hole_stitch.jpg',
 
-      if(kind === 'back'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[42,80,118,156,194,232,270]
-            .map(x => line(x,80,x+28,80,thread,4))
-            .join('')}
-          ${[70,108,146,184,222,260]
-            .map(x => line(x,80,x-8,80,dark,2))
-            .join('')}
-        `;
-      }
+      'Coser.PNG':
+        'https://upload.wikimedia.org/wikipedia/commons/8/82/Coser.PNG',
 
-      if(
-        kind === 'oblique-baste' ||
-        kind === 'oblique-edge' ||
-        kind === 'overcast' ||
-        kind === 'blind' ||
-        kind === 'darning'
-      ){
-        inner = `
-          ${line(32,102,288,102,guide,1,'4 6')}
-          ${[42,77,112,147,182,217,252,287]
-            .map(x => line(x,108,x+17,66,thread,4))
-            .join('')}
-        `;
-      }
+      'Coverstitch-example.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/5/52/Coverstitch-example.jpg',
 
-      if(kind === 'quilting'){
-        inner = `
-          ${line(34,58,286,58,guide,1,'4 6')}
-          ${line(34,102,286,102,guide,1,'4 6')}
-          ${[45,85,125,165,205,245,285]
-            .map(x => line(x,58,x-20,102,thread,3))
-            .join('')}
-        `;
-      }
+      'EB1911 Sewing Machine - lock stitch.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/7/7e/EB1911_Sewing_Machine_-_lock_stitch.jpg',
 
-      if(kind === 'machine-straight'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[44,76,108,140,172,204,236,268]
-            .map(x => line(x,80,x+20,80,machine,4))
-            .join('')}
-        `;
-      }
+      'Decorative-coverstitch-example.jpg':
+        'https://upload.wikimedia.org/wikipedia/commons/2/22/Decorative-coverstitch-example.jpg',
 
-      if(kind === 'zigzag' || kind === 'stretch'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[40,72,104,136,168,200,232,264]
-            .map((x,i) =>
-              `<line x1="${x}" y1="80" x2="${x+16}"
-                y2="${i % 2 ? 106 : 54}"
-                stroke="${machine}" stroke-width="4"
-                stroke-linecap="round"/>`
-            )
-            .join('')}
-        `;
-      }
+      'Fig._57_Ladder_Hem-stitch.png':
+        'https://upload.wikimedia.org/wikipedia/commons/4/4f/Fig._57_Ladder_Hem-stitch.png',
 
-      if(kind === 'triple'){
-        inner = `
-          ${line(32,68,288,68,machine,3)}
-          ${line(32,80,288,80,machine,3)}
-          ${line(32,92,288,92,machine,3)}
-        `;
-      }
+      'Merrow whip stitch.JPeG':
+        'https://upload.wikimedia.org/wikipedia/commons/6/6e/Merrow_whip_stitch.JPeG'
+    };
 
-      if(kind === 'overlock'){
-        inner = `
-          ${line(32,80,288,80,guide,1,'4 6')}
-          ${[42,78,114,150,186,222,258]
-            .map(x =>
-              `<path d="M${x} 80 q8 -24 16 0 q8 24 16 0"
-                fill="none" stroke="${machine}" stroke-width="3"/>`
-            )
-            .join('')}
-        `;
-      }
-
-      if(kind === 'machine-blind'){
-        inner = `
-          ${line(32,58,288,58,machine,3)}
-          ${line(32,102,288,102,guide,1,'4 6')}
-          ${[52,100,148,196,244]
-            .map(x => line(x,58,x+9,102,machine,3))
-            .join('')}
-        `;
-      }
-
-      if(kind === 'buttonhole'){
-        inner = `
-          <rect x="76" y="51" width="168" height="58" rx="28"
-            fill="none" stroke="${machine}" stroke-width="8"/>
-          <rect x="100" y="66" width="120" height="28" rx="14"
-            fill="#f2e7dc"/>
-        `;
-      }
-
-      if(kind === 'button'){
-        inner = `
-          <circle cx="160" cy="80" r="37"
-            fill="#f7efe7" stroke="${machine}" stroke-width="4"/>
-          <circle cx="147" cy="69" r="5" fill="${machine}"/>
-          <circle cx="173" cy="69" r="5" fill="${machine}"/>
-          <circle cx="147" cy="91" r="5" fill="${machine}"/>
-          <circle cx="173" cy="91" r="5" fill="${machine}"/>
-          ${line(147,69,173,91,thread,3)}
-          ${line(173,69,147,91,thread,3)}
-        `;
-      }
-
-      return `
-        <svg viewBox="0 0 320 160" role="img" aria-label="Схема ${kind}">
-          <rect x="16" y="20" width="288" height="116" rx="16" fill="#f2e7dc"/>
-          <path d="M16 52H304M16 80H304M16 108H304"
-            stroke="#d9c8b8" stroke-width="1" opacity=".55"/>
-          ${inner}
-        </svg>
-      `;
+    function commonsFile(name){
+      return commonsImages[name];
     }
 
-    function illustrationSVG(kind){
-      const isMachine =
-        kind.startsWith('machine') ||
-        ['zigzag','stretch','triple','overlock','buttonhole','button']
-          .includes(kind);
-
-      const color = isMachine ? '#477c8a' : '#a75f4d';
-
-      const extra =
-        kind === 'buttonhole'
-          ? `
-            <rect x="104" y="57" width="112" height="45" rx="22"
-              fill="#d8c2b0" stroke="#754d35" stroke-width="3"/>
-            <path d="M126 80h68"
-              stroke="#a75f4d" stroke-width="5" stroke-linecap="round"/>
-          `
-          : kind === 'button'
-            ? `
-              <circle cx="160" cy="80" r="31"
-                fill="#efe1d2" stroke="#754d35" stroke-width="4"/>
-              <circle cx="149" cy="70" r="4" fill="#477c8a"/>
-              <circle cx="171" cy="70" r="4" fill="#477c8a"/>
-              <circle cx="149" cy="91" r="4" fill="#477c8a"/>
-              <circle cx="171" cy="91" r="4" fill="#477c8a"/>
-            `
-            : `
-              <path d="M48 94 Q92 42 136 94 T224 94"
-                fill="none" stroke="${color}" stroke-width="6"
-                stroke-linecap="round"/>
-              <path d="M48 112 Q92 60 136 112 T224 112"
-                fill="none" stroke="#d8c2af" stroke-width="3"
-                stroke-dasharray="3 8"/>
-            `;
-
+    function imageMarkup(name, alt){
       return `
-        <svg viewBox="0 0 320 160" role="img"
-             aria-label="Мини-иллюстрация ткани и ${kind}">
-          <rect x="18" y="27" width="284" height="106" rx="16"
-            fill="#fbf8f3" stroke="#e6dfd5"/>
-          <path d="M22 51H298M22 77H298M22 103H298"
-            stroke="#e5d7ca" stroke-width="1"/>
-          ${extra}
-          <path d="M252 33L220 118"
-            stroke="#77706a" stroke-width="5" stroke-linecap="round"/>
-          <path d="M252 33L220 118"
-            stroke="#fff" stroke-width="1.5" opacity=".75"/>
-          <circle cx="219" cy="121" r="5" fill="${color}"/>
-        </svg>
+        <img
+          class="reference-image"
+          src="${commonsFile(name)}"
+          alt="${alt}"
+          loading="lazy"
+          referrerpolicy="no-referrer">
       `;
     }
 
@@ -1395,6 +1038,7 @@
                 <div class="card-num">
                   ${String(index + 1).padStart(2,'0')}
                 </div>
+
                 <h3>${item.title}</h3>
               </div>
 
@@ -1419,19 +1063,27 @@
               <div class="visuals">
                 <figure>
                   <div class="figure-box">
-                    ${illustrationSVG(item.kind)}
+                    ${imageMarkup(
+                      item.photo,
+                      item.title + ' — готовая иллюстрация'
+                    )}
                   </div>
+
                   <figcaption class="figure-caption">
-                    Иллюстрация приёма
+                    Готовая иллюстрация
                   </figcaption>
                 </figure>
 
                 <figure>
                   <div class="figure-box">
-                    ${stitchSVG(item.kind)}
+                    ${imageMarkup(
+                      item.diagram,
+                      item.title + ' — схема'
+                    )}
                   </div>
+
                   <figcaption class="figure-caption">
-                    Схема стежка
+                    Схема из открытого источника
                   </figcaption>
                 </figure>
               </div>
@@ -1440,6 +1092,7 @@
                 <div class="figure-caption">
                   ПОСМОТРЕТЬ ВЫПОЛНЕНИЕ
                 </div>
+
                 ${videoMarkup(item)}
               </div>
             </div>
