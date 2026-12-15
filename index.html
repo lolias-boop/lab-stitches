@@ -1,362 +1,1513 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Гид по видам стежков — 3 лабораторные работы</title>
-<style>
-  :root{
-    --bg:#f7f5f2;
-    --card:#ffffff;
-    --ink:#1f2328;
-    --muted:#6b7280;
-    --line:#e5e0d8;
-    --accent:#8b5e3c;
-    --accent-soft:#f3ece4;
-    --ok:#2f7d4f;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.6;
-  }
-  header{
-    background:linear-gradient(135deg,#3d2c1e,#6b4a2e);
-    color:#fff;
-    padding:48px 20px 36px;
-    text-align:center;
-  }
-  header h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}
-  header p{margin:0;opacity:.85;font-size:15px}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  .search-box{
-    max-width:1100px;margin:24px auto 0;padding:0 20px;
-  }
-  .search-box input{
-    width:100%;padding:14px 18px;border:1px solid var(--line);
-    border-radius:12px;font-size:16px;background:#fff;outline:none;
-  }
-  .search-box input:focus{border-color:var(--accent)}
-  nav.tabs{
-    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
-    padding:24px 20px 0;
-  }
-  nav.tabs button{
-    border:1px solid var(--line);background:#fff;color:var(--ink);
-    padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px;
-    transition:.2s;
-  }
-  nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-  main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
-  .section{display:none}
-  .section.active{display:block}
-  .section-intro{
-    background:var(--accent-soft);border-left:4px solid var(--accent);
-    padding:16px 20px;border-radius:8px;margin-bottom:24px;font-size:15px;
-  }
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:20px;display:flex;flex-direction:column;gap:12px;
-    box-shadow:0 2px 6px rgba(0,0,0,.04);
-  }
-  .card h3{margin:0;font-size:19px;color:var(--accent)}
-  .card .tag{
-    display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;
-    background:var(--accent-soft);color:var(--accent);font-weight:600;
-    align-self:flex-start;
-  }
-  .card p{margin:0;font-size:14.5px}
-  .card .params{font-size:13.5px;color:var(--muted)}
-  .card .params strong{color:var(--ink)}
-  .svg-box{
-    background:#faf8f5;border:1px dashed var(--line);border-radius:10px;
-    padding:12px;display:flex;justify-content:center;
-  }
-  .svg-box svg{max-width:100%;height:auto}
-  .media-slot{
-    background:#f3f1ee;border:1px dashed #c9c2b8;border-radius:10px;
-    padding:14px;text-align:center;font-size:13px;color:var(--muted);
-  }
-  .media-slot iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
-  .video-placeholder{
-    display:flex;align-items:center;justify-content:center;
-    aspect-ratio:16/9;background:#e8e2d8;border-radius:8px;
-    color:#8a7f70;font-size:13.5px;
-  }
-  .empty{text-align:center;color:var(--muted);padding:40px;display:none}
-  footer{
-    text-align:center;padding:28px 20px;color:var(--muted);font-size:13px;
-    border-top:1px solid var(--line);
-  }
-  @media (max-width:520px){
-    header{padding:32px 16px 24px}
-    .card{padding:16px}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный учебный гид по ручным прямым, косым и машинным стежкам для трёх лабораторных работ.">
+  <title>Стежок за стежком — гид по шитью</title>
+
+  <style>
+    :root{
+      --ink:#242320;
+      --muted:#726e68;
+      --paper:#fffdfa;
+      --canvas:#f5f1eb;
+      --line:#e6dfd5;
+      --brown:#754d35;
+      --brown-dark:#3d2a20;
+      --rose:#bd6c61;
+      --blue:#477c8a;
+      --soft-brown:#f2e8df;
+      --soft-rose:#f8e8e5;
+      --soft-blue:#e7f0f2;
+      --shadow:0 14px 40px rgba(61,42,32,.07);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      color:var(--ink);
+      background:var(--canvas);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+      line-height:1.55;
+    }
+
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+
+    :focus-visible{
+      outline:3px solid #d69a5d;
+      outline-offset:3px;
+    }
+
+    .topbar{
+      background:var(--brown-dark);
+      color:#fff;
+      padding:12px 24px;
+      font-size:13px;
+    }
+
+    .topbar-inner{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .topbar a{opacity:.88}
+
+    .hero{
+      color:#fff;
+      background:
+        radial-gradient(circle at 84% 20%,rgba(220,170,122,.28),transparent 26%),
+        linear-gradient(135deg,#3d2a20 0%,#754d35 62%,#9b6848 100%);
+      padding:70px 24px 62px;
+      overflow:hidden;
+    }
+
+    .hero-inner{
+      max-width:1180px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 330px;
+      gap:48px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#f3cfaa;
+      font-weight:800;
+      margin:0 0 14px;
+    }
+
+    h1{
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      letter-spacing:-.035em;
+      line-height:1.05;
+      font-size:clamp(42px,7vw,80px);
+      max-width:780px;
+      margin:0 0 20px;
+    }
+
+    .hero-copy{
+      font-size:18px;
+      max-width:620px;
+      color:#f5e9de;
+      margin:0 0 28px;
+    }
+
+    .hero-badges{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      min-height:34px;
+      padding:6px 12px;
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      font-size:13px;
+    }
+
+    .hero-art{
+      position:relative;
+      min-height:250px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      background:rgba(255,255,255,.07);
+      padding:18px;
+      box-shadow:inset 0 1px rgba(255,255,255,.16);
+    }
+
+    .hero-art svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .hero-art-caption{
+      position:absolute;
+      bottom:16px;
+      left:18px;
+      right:18px;
+      font-size:12px;
+      color:#f3ddc9;
+    }
+
+    .toolbar-wrap{
+      max-width:1180px;
+      margin:-26px auto 0;
+      padding:0 24px;
+      position:relative;
+      z-index:2;
+    }
+
+    .toolbar{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .search{
+      min-width:240px;
+      flex:1;
+      position:relative;
+    }
+
+    .search input{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 42px 12px 40px;
+      background:#fff;
+      color:var(--ink);
+    }
+
+    .search svg{
+      position:absolute;
+      left:13px;
+      top:13px;
+      color:var(--muted);
+      pointer-events:none;
+    }
+
+    .clear-search{
+      position:absolute;
+      right:8px;
+      top:7px;
+      width:32px;
+      height:32px;
+      border:0;
+      border-radius:8px;
+      background:transparent;
+      color:var(--muted);
+      display:none;
+    }
+
+    .clear-search.show{display:block}
+
+    .tab{
+      border:1px solid var(--line);
+      background:rgba(255,253,250,.72);
+      color:var(--brown-dark);
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:750;
+      transition:.2s ease;
+    }
+
+    .tab:hover{
+      transform:translateY(-1px);
+      border-color:#c9b7a7;
+    }
+
+    .tab.active{
+      background:var(--brown);
+      color:#fff;
+      border-color:var(--brown);
+    }
+
+    .tab small{
+      opacity:.7;
+      font-weight:600;
+      margin-left:5px;
+    }
+
+    main{
+      max-width:1180px;
+      margin:auto;
+      padding:28px 24px 76px;
+    }
+
+    .section{
+      display:none;
+      animation:rise .28s ease both;
+    }
+
+    .section.active{display:block}
+
+    @keyframes rise{
+      from{
+        opacity:0;
+        transform:translateY(6px);
+      }
+      to{
+        opacity:1;
+        transform:none;
+      }
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:22px;
+    }
+
+    .section-kicker{
+      color:var(--brown);
+      font-weight:800;
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin:0 0 6px;
+    }
+
+    h2{
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(28px,4vw,42px);
+      letter-spacing:-.03em;
+      line-height:1.05;
+      margin:0;
+    }
+
+    .section-summary{
+      max-width:680px;
+      color:var(--muted);
+      margin:10px 0 0;
+    }
+
+    .count{
+      white-space:nowrap;
+      background:var(--soft-brown);
+      color:var(--brown);
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .callout{
+      border:1px solid #decabd;
+      background:linear-gradient(115deg,var(--soft-brown),#fffaf6);
+      border-radius:16px;
+      padding:17px 20px;
+      margin:0 0 24px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .callout-icon{
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:#fff;
+      color:var(--brown);
+      flex:0 0 auto;
+    }
+
+    .callout p{
+      margin:0;
+      font-size:14px;
+    }
+
+    .callout strong{color:var(--brown-dark)}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 4px 16px rgba(61,42,32,.035);
+      transition:.22s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+    }
+
+    .card-top{
+      padding:22px 22px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .card-num{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
+
+    .card h3{
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:25px;
+      line-height:1.1;
+      letter-spacing:-.02em;
+      margin:6px 0 0;
+      color:var(--brown-dark);
+    }
+
+    .type-pill{
+      border-radius:999px;
+      padding:6px 10px;
+      white-space:nowrap;
+      font-size:11px;
+      font-weight:800;
+      background:var(--soft-brown);
+      color:var(--brown);
+    }
+
+    .type-pill.oblique{
+      background:var(--soft-rose);
+      color:#9d554e;
+    }
+
+    .type-pill.machine{
+      background:var(--soft-blue);
+      color:#356876;
+    }
+
+    .card-body{
+      padding:0 22px 22px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      flex:1;
+    }
+
+    .purpose{
+      font-size:15px;
+      margin:0;
+      color:#45413c;
+    }
+
+    .params{
+      margin:0;
+      padding:11px 13px;
+      border-radius:12px;
+      background:#faf7f2;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .params b{color:var(--brown-dark)}
+
+    .visuals{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    figure{
+      margin:0;
+      min-width:0;
+    }
+
+    .figure-box{
+      height:132px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fbfaf7;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .figure-box svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .figure-caption{
+      font-size:11px;
+      color:var(--muted);
+      margin:6px 2px 0;
+    }
+
+    .video{
+      margin-top:auto;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+
+    .video-frame{
+      position:relative;
+      aspect-ratio:16/9;
+      border-radius:13px;
+      overflow:hidden;
+      background:#221b17;
+    }
+
+    .video-frame iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+
+    .video-fallback{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:20px;
+      text-align:center;
+      color:#fff;
+      background:linear-gradient(135deg,#463127,#1e1713);
+    }
+
+    .video-fallback span{
+      font-size:12px;
+      color:#dbc9bb;
+      max-width:280px;
+    }
+
+    .video-fallback strong{font-size:14px}
+
+    .video-actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-top:9px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .video-link{
+      color:var(--brown);
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    .video-link:hover{text-decoration:underline}
+
+    .empty{
+      display:none;
+      text-align:center;
+      border:1px dashed #cbbcaf;
+      border-radius:18px;
+      padding:50px 20px;
+      color:var(--muted);
+      background:rgba(255,253,250,.5);
+    }
+
+    .empty strong{
+      display:block;
+      color:var(--brown-dark);
+      font-size:20px;
+      margin-bottom:5px;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin:44px 0 0;
+    }
+
+    .step{
+      padding:18px;
+      border:1px solid var(--line);
+      background:rgba(255,253,250,.7);
+      border-radius:16px;
+    }
+
+    .step-index{
+      display:grid;
+      place-items:center;
+      width:28px;
+      height:28px;
+      border-radius:9px;
+      background:var(--brown);
+      color:#fff;
+      font-size:12px;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .step h3{
+      font-size:15px;
+      margin:0 0 5px;
+    }
+
+    .step p{
+      font-size:13px;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .sources{
+      border-top:1px solid var(--line);
+      max-width:1180px;
+      margin:0 auto;
+      padding:30px 24px 54px;
+      display:grid;
+      grid-template-columns:1.3fr 1fr;
+      gap:30px;
+    }
+
+    .sources h2{font-size:26px}
+
+    .sources p{
+      color:var(--muted);
+      font-size:13px;
+      margin:10px 0 0;
+    }
+
+    .source-list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:8px;
+    }
+
+    .source-list li{font-size:13px}
+
+    .source-list a{
+      color:var(--brown);
+      text-decoration:none;
+    }
+
+    .source-list a:hover{text-decoration:underline}
+
+    footer{
+      text-align:center;
+      padding:22px 24px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    @media(max-width:800px){
+      .hero-inner{grid-template-columns:1fr}
+      .hero-art{max-width:420px}
+      .grid{grid-template-columns:1fr}
+      .sources{grid-template-columns:1fr}
+      .section-head{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px;
+      }
+    }
+
+    @media(max-width:520px){
+      .topbar{padding:10px 16px}
+      .topbar-inner span{display:none}
+      .hero{padding:52px 16px 48px}
+      .hero-copy{font-size:16px}
+      .toolbar-wrap,
+      main,
+      .sources{
+        padding-left:16px;
+        padding-right:16px;
+      }
+      .toolbar-wrap{margin-top:-20px}
+      .toolbar{padding:9px}
+      .search{min-width:100%}
+      .tab{
+        flex:1;
+        min-width:140px;
+        font-size:13px;
+        padding:11px 10px;
+      }
+      .card-top{padding:18px 16px 10px}
+      .card-body{padding:0 16px 18px}
+      .card h3{font-size:22px}
+      .visuals{grid-template-columns:1fr 1fr}
+      .figure-box{height:112px}
+      .steps{
+        grid-template-columns:1fr;
+        margin-top:32px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .card,.tab{transition:none}
+      .section{animation:none}
+    }
+  </style>
 </head>
+
 <body>
-
-<header>
-  <h1>Гид по видам стежков</h1>
-  <p>Три лабораторные работы: прямые, косые и машинные стежки</p>
-</header>
-
-<div class="search-box">
-  <input id="search" type="search" placeholder="Поиск по названию или назначению стежка...">
-</div>
-
-<nav class="tabs">
-  <button class="active" data-tab="direct">1. Прямые стежки</button>
-  <button data-tab="oblique">2. Косые стежки</button>
-  <button data-tab="machine">3. Машинные стежки</button>
-</nav>
-
-<main>
-  <section id="direct" class="section active">
-    <div class="section-intro">
-      <strong>Лабораторная работа №1 — Прямые стежки.</strong>
-      Базовые ручные стежки. Делятся на временные (смёточные, намёточные, замёточные, вымёточные, копировальные) и постоянные. Временные прокладывают контрастной нитью и удаляют после окончательной обработки.
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Учебный проект · технология изготовления одежды</span>
+      <a href="#sources">Источники и полезные ссылки ↘</a>
     </div>
-    <div class="grid" id="grid-direct"></div>
-  </section>
+  </div>
 
-  <section id="oblique" class="section">
-    <div class="section-intro">
-      <strong>Лабораторная работа №2 — Косые стежки.</strong>
-      Стежки, прокладываемые под углом к линии строчки. Прочнее и эластичнее прямых. Включают намёточные, вымёточные (временные), обмёточные, подшивочные и стёганые (постоянные).
-    </div>
-    <div class="grid" id="grid-oblique"></div>
-  </section>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">3 лабораторные работы · интерактивный справочник</p>
+        <h1>Стежок за<br>стежком</h1>
+        <p class="hero-copy">
+          Понятный путеводитель по ручным прямым, косым и машинным строчкам:
+          назначение, параметры, схема выполнения и видеоурок для каждого приёма.
+        </p>
 
-  <section id="machine" class="section">
-    <div class="section-intro">
-      <strong>Лабораторная работа №3 — Машинные стежки.</strong>
-      Строчки, выполняемые на швейной машине. Современные бытовые машины имеют от 10 до 30 видов строчек: прямая, зигзаг, тройная прямая, имитация оверлока, потайная, эластичная, петля, пришивание пуговиц и др.
-    </div>
-    <div class="grid" id="grid-machine"></div>
-  </section>
-
-  <div class="empty" id="empty">Ничего не найдено. Попробуйте изменить запрос.</div>
-</main>
-
-<footer>
-  Учебный справочник по швейному делу · Сделано для лабораторных работ
-</footer>
-
-<script>
-/* ---------- SVG-схемы стежков ---------- */
-function svgDirect(){
-  return `<svg viewBox="0 0 220 70" width="220" height="70">
-    <line x1="15" y1="35" x2="205" y2="35" stroke="#c9c2b8" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="25" y1="35" x2="105" y2="35" stroke="#8b5e3c" stroke-width="2.5"/>
-    <line x1="115" y1="35" x2="195" y2="35" stroke="#8b5e3c" stroke-width="2.5"/>
-    <circle cx="25" cy="35" r="3" fill="#8b5e3c"/>
-    <circle cx="115" cy="35" r="3" fill="#8b5e3c"/>
-    <circle cx="195" cy="35" r="3" fill="#8b5e3c"/>
-  </svg>`;
-}
-function svgOblique(){
-  return `<svg viewBox="0 0 220 70" width="220" height="70">
-    <line x1="15" y1="45" x2="205" y2="45" stroke="#c9c2b8" stroke-width="1" stroke-dasharray="3 4"/>
-    ${[25,60,95,130,165].map(x=>`<line x1="${x}" y1="52" x2="${x+20}" y2="28" stroke="#8b5e3c" stroke-width="2.5"/>`).join('')}
-  </svg>`;
-}
-function svgMachine(){
-  return `<svg viewBox="0 0 220 70" width="220" height="70">
-    <line x1="15" y1="35" x2="205" y2="35" stroke="#c9c2b8" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="25" y1="25" x2="195" y2="25" stroke="#8b5e3c" stroke-width="2"/>
-    <line x1="25" y1="45" x2="195" y2="45" stroke="#8b5e3c" stroke-width="2"/>
-    ${[35,65,95,125,155,185].map(x=>`<line x1="${x}" y1="25" x2="${x}" y2="45" stroke="#8b5e3c" stroke-width="1.5"/>`).join('')}
-  </svg>`;
-}
-
-/* ---------- Данные ---------- */
-const data = {
-  direct: [
-    {
-      title: "Смёточная (намёточная) строчка",
-      purpose: "Временное соединение двух или более деталей перед примеркой или машинной строчкой. После выполнения постоянного шва удаляется.",
-      params: "Длина стежка: 15–25 мм (без посадки), 7–15 мм (с посадкой). Нить контрастная.",
-      svg: svgDirect(),
-      video: "https://www.youtube.com/watch?v=ciOk2MaTkJQ"
-    },
-    {
-      title: "Намёточная строчка",
-      purpose: "Временное соединение мелких деталей с крупными (например, карман с полочкой).",
-      params: "Длина стежка: 30–50 мм.",
-      svg: svgDirect(),
-      video: ""
-    },
-    {
-      title: "Замёточная строчка",
-      purpose: "Временная фиксация подогнутого края детали (низ изделия, рукава).",
-      params: "Длина стежка: 10–30 мм, прокладывается параллельно срезу.",
-      svg: svgDirect(),
-      video: ""
-    },
-    {
-      title: "Вымёточная строчка",
-      purpose: "Временная фиксация вывернутых деталей, краёв лацканов, бортов.",
-      params: "Длина стежка: 5–10 мм.",
-      svg: svgDirect(),
-      video: ""
-    },
-    {
-      title: "Копировальная строчка (силки)",
-      purpose: "Перенос контурных линий и контрольных меток с одной детали на другую.",
-      params: "Длина стежка: 10–15 мм, петля 20–30 мм. Нить контрастная, после раздвигания разрезается.",
-      svg: svgDirect(),
-      video: ""
-    }
-  ],
-  oblique: [
-    {
-      title: "Косая намёточная строчка",
-      purpose: "Временное соединение деталей, требующее более прочной фиксации, чем прямая намётка.",
-      params: "Длина стежка: 7–20 мм, наклон стежка 30° к линии строчки.",
-      svg: svgOblique(),
-      video: ""
-    },
-    {
-      title: "Косая вымёточная строчка",
-      purpose: "Фиксация краёв лацканов, бортов и других вывернутых деталей.",
-      params: "Длина стежка: 5–10 мм.",
-      svg: svgOblique(),
-      video: ""
-    },
-    {
-      title: "Обмёточная строчка",
-      purpose: "Защита срезов от осыпания при отсутствии оверлока. Выполняется справа налево, игла входит снизу вверх.",
-      params: "Длина стежка: 5–10 мм, 3–4 стежка на 10 мм, отступ от края 3–5 мм.",
-      svg: svgOblique(),
-      video: ""
-    },
-    {
-      title: "Подшивочная строчка",
-      purpose: "Подшивка подогнутого края изделия (низ брюк, юбок, рукавов).",
-      params: "Длина стежка: 3–7 мм, 2–4 стежка на 10 мм.",
-      svg: svgOblique(),
-      video: ""
-    },
-    {
-      title: "Стёганая строчка",
-      purpose: "Соединение основной ткани с прокладочной для придания упругости (воротники, манжеты, подкладка).",
-      params: "Длина стежка: 5–10 мм, прокладывается по всей поверхности детали.",
-      svg: svgOblique(),
-      video: ""
-    }
-  ],
-  machine: [
-    {
-      title: "Прямая машинная строчка",
-      purpose: "Соединение неэластичных тканей, базовый стачной шов. Основная рабочая строчка.",
-      params: "Длина стежка: хлопок 2,5–3 мм; шёлк/шифон 2 мм; пальтовые ткани 3,5–4 мм.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Зигзаг",
-      purpose: "Обмётывание краёв, пришивание резинок, штопка, декоративные строчки.",
-      params: "Ширина и длина стежка регулируются в зависимости от ткани.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Тройная прямая строчка",
-      purpose: "Усиленные швы: шаговые швы брюк, проймы, обработка петель.",
-      params: "Три параллельные или совмещённые строчки, высокая прочность.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Имитация оверлочной строчки",
-      purpose: "Обработка краёв трикотажа, одновременно обмётывание и стачивание.",
-      params: "Зигзагообразная строчка с регулируемой шириной, эластичная.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Потайная машинная строчка",
-      purpose: "Потайная подшивка низа изделия, декоративные строчки.",
-      params: "Специальная лапка, стежки видны минимально с лицевой стороны.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Эластичная строчка",
-      purpose: "Спортивная одежда, сверхэластичные ткани, бельевые резинки.",
-      params: "Растяжимая строчка, часто зигзагообразная или составная.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Петля для пуговиц",
-      purpose: "Автоматическое выполнение петли для пуговиц на бытовой машине.",
-      params: "Размер петли регулируется по диаметру пуговицы.",
-      svg: svgMachine(),
-      video: ""
-    },
-    {
-      title: "Пришивание пуговиц",
-      purpose: "Автоматическое пришивание пуговиц с двумя и четырьмя отверстиями.",
-      params: "Специальная лапка, машина выполняет закрепку автоматически.",
-      svg: svgMachine(),
-      video: ""
-    }
-  ]
-};
-
-/* ---------- Рендер ---------- */
-function render(category){
-  const grid = document.getElementById("grid-" + category);
-  grid.innerHTML = data[category].map(item => `
-    <article class="card" data-search="${(item.title + ' ' + item.purpose).toLowerCase()}">
-      <span class="tag">${category === 'direct' ? 'Прямой стежок' : category === 'oblique' ? 'Косой стежок' : 'Машинная строчка'}</span>
-      <h3>${item.title}</h3>
-      <p>${item.purpose}</p>
-      <p class="params"><strong>Параметры:</strong> ${item.params}</p>
-      <div class="svg-box">${item.svg}</div>
-      <div class="media-slot">
-        ${item.video
-          ? `<iframe src="${item.video}" allowfullscreen loading="lazy"></iframe>`
-          : `<div class="video-placeholder">🎬 Здесь будет видео выполнения стежка<br>(вставьте ссылку YouTube / Rutube в массив data)</div>`
-        }
+        <div class="hero-badges">
+          <span class="badge">21 вид строчки</span>
+          <span class="badge">Схемы в SVG</span>
+          <span class="badge">Видео внутри карточек</span>
+        </div>
       </div>
-    </article>
-  `).join('');
-}
 
-["direct","oblique","machine"].forEach(render);
+      <div class="hero-art" aria-label="Декоративная схема движения иглы">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Игла и нить над тканью">
+          <rect x="18" y="34" width="284" height="172" rx="18" fill="#f2e5d8" opacity=".96"/>
+          <path d="M18 64H302M18 96H302M18 128H302M18 160H302M18 192H302"
+                stroke="#d6bca5" stroke-width="1" opacity=".7"/>
+          <path d="M48 72 C80 112 86 60 115 100 S150 150 182 108 S225 58 264 101"
+                fill="none" stroke="#9e604a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M48 72 C80 112 86 60 115 100 S150 150 182 108 S225 58 264 101"
+                fill="none" stroke="#f7dbc0" stroke-width="1.5"
+                stroke-dasharray="2 9" opacity=".75"/>
+          <path d="M218 27L184 142" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M218 27L184 142" stroke="#c9b9ab" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="183" cy="148" r="8" fill="#754d35"/>
+          <circle cx="183" cy="148" r="3" fill="#f8e8dc"/>
+          <path d="M176 180c16 11 37 11 53 0"
+                fill="none" stroke="#754d35" stroke-width="3" stroke-linecap="round"/>
+        </svg>
 
-/* ---------- Вкладки ---------- */
-document.querySelectorAll("nav.tabs button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-    document.getElementById("search").value = "";
-    filterAll("");
-  });
-});
+        <div class="hero-art-caption">
+          Схемы показывают путь иглы, а не масштаб ткани.
+        </div>
+      </div>
+    </div>
+  </header>
 
-/* ---------- Поиск ---------- */
-function filterAll(query){
-  const q = query.trim().toLowerCase();
-  let totalVisible = 0;
-  document.querySelectorAll(".card").forEach(card => {
-    const text = card.dataset.search;
-    const show = !q || text.includes(q);
-    card.style.display = show ? "" : "none";
-    if (show) totalVisible++;
-  });
-  document.getElementById("empty").style.display = totalVisible ? "none" : "block";
-}
-document.getElementById("search").addEventListener("input", e => filterAll(e.target.value));
-</script>
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-4-4"/>
+        </svg>
+
+        <input id="search"
+               type="search"
+               placeholder="Найти стежок или его назначение…"
+               aria-label="Поиск по стежкам">
+
+        <button id="clearSearch"
+                class="clear-search"
+                aria-label="Очистить поиск">×</button>
+      </div>
+
+      <button class="tab active" data-tab="direct" type="button">
+        01 · Прямые <small>7</small>
+      </button>
+
+      <button class="tab" data-tab="oblique" type="button">
+        02 · Косые <small>6</small>
+      </button>
+
+      <button class="tab" data-tab="machine" type="button">
+        03 · Машинные <small>8</small>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <section id="direct" class="section active" aria-labelledby="direct-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Лабораторная работа №1</p>
+          <h2 id="direct-title">Прямые стежки</h2>
+          <p class="section-summary">
+            Стежки идут вдоль линии строчки. Чаще всего это временные ручные
+            соединения, разметка или прочная ручная строчка «назад иголку».
+          </p>
+        </div>
+
+        <span class="count">7 карточек</span>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">✦</div>
+        <p>
+          <strong>Правило для временных строчек:</strong>
+          берите контрастную нить, не затягивайте её слишком сильно
+          и удаляйте после примерки или машинной обработки.
+        </p>
+      </div>
+
+      <div class="grid" id="grid-direct"></div>
+    </section>
+
+    <section id="oblique" class="section" aria-labelledby="oblique-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Лабораторная работа №2</p>
+          <h2 id="oblique-title">Косые стежки</h2>
+          <p class="section-summary">
+            Стежки прокладываются под углом к линии строчки. Они лучше удерживают
+            край, поэтому подходят для вымётывания, обмётывания и подшивания.
+          </p>
+        </div>
+
+        <span class="count">6 карточек</span>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">↗</div>
+        <p>
+          <strong>Техника:</strong>
+          наклон всех стежков должен быть одинаковым. Для чистого края
+          вводите иглу на одинаковом расстоянии от среза.
+        </p>
+      </div>
+
+      <div class="grid" id="grid-oblique"></div>
+    </section>
+
+    <section id="machine" class="section" aria-labelledby="machine-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Лабораторная работа №3</p>
+          <h2 id="machine-title">Машинные строчки</h2>
+          <p class="section-summary">
+            Строчки, которые выполняются швейной машиной. Перед работой проверьте
+            иглу, натяжение нитей, длину стежка и сделайте пробу на лоскутке.
+          </p>
+        </div>
+
+        <span class="count">8 карточек</span>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">⌁</div>
+        <p>
+          <strong>Безопасность:</strong>
+          меняйте лапку и иглу только при остановленной машине.
+          Пальцы держите сбоку от лапки, а ткань направляйте, не тяните.
+        </p>
+      </div>
+
+      <div class="grid" id="grid-machine"></div>
+    </section>
+
+    <div id="empty" class="empty">
+      <strong>Ничего не найдено</strong>
+      Попробуйте другой запрос или очистите поиск.
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-index">01</div>
+        <h3>Подготовьте пробник</h3>
+        <p>
+          Возьмите лоскут похожей ткани и контрастную нить —
+          так легче увидеть ровность стежков.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-index">02</div>
+        <h3>Сверьтесь со схемой</h3>
+        <p>
+          Схема показывает направление иглы, а параметры —
+          рекомендуемый размер и плотность строчки.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-index">03</div>
+        <h3>Оцените результат</h3>
+        <p>
+          Проверьте, не стянута ли ткань, одинаков ли наклон
+          и подходит ли строчка назначению.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <section class="sources" id="sources">
+    <div>
+      <p class="section-kicker">Для отчёта и подготовки</p>
+      <h2>Источники</h2>
+      <p>
+        Видео открываются с YouTube. Схемы и мини-иллюстрации нарисованы прямо
+        в HTML как SVG, поэтому сайт не зависит от локальных картинок
+        и нормально работает на GitHub Pages.
+      </p>
+    </div>
+
+    <ul class="source-list">
+      <li>
+        <a href="https://korfiati.ru/2017/01/ruchnyie-shvi/"
+           target="_blank" rel="noopener">
+          А. Корфиати — классификация ручных швов
+        </a>
+      </li>
+
+      <li>
+        <a href="https://burdastyle.ru/videouroki/ruchnye-shvy_32391/"
+           target="_blank" rel="noopener">
+          BurdaStyle — энциклопедия ручных швов
+        </a>
+      </li>
+
+      <li>
+        <a href="https://support.brother.com/g/b/faqend.aspx?c=ru&faqid=faqh00100758_003&lang=ru&prod=hf_inova16euk"
+           target="_blank" rel="noopener">
+          Brother — операции и видеоинструкции
+        </a>
+      </li>
+
+      <li>
+        <a href="https://www.youtube.com/watch?v=EGfRN0Jue2M"
+           target="_blank" rel="noopener">
+          YouTube — полный гид по ручным стежкам
+        </a>
+      </li>
+
+      <li>
+        <a href="https://www.youtube.com/watch?v=KQ6LkNiBiLw"
+           target="_blank" rel="noopener">
+          YouTube — базовые машинные строчки
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    Учебный справочник по швейному делу · готово для публикации на GitHub Pages
+  </footer>
+
+  <script>
+    const video = (id, label, link = '') => ({ id, label, link });
+
+    const data = {
+      direct: [
+        {
+          title: 'Смёточная строчка',
+          purpose: 'Временное соединение двух или нескольких деталей перед примеркой или машинной строчкой. После окончательной обработки удаляется.',
+          params: '15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
+          kind: 'baste',
+          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+        },
+        {
+          title: 'Намёточная строчка',
+          purpose: 'Временное соединение мелкой детали с крупной: кармана с полочкой, рукава с проймой или воротника с горловиной.',
+          params: '30–50 мм; стежки длинные, слабо затянутые.',
+          kind: 'baste-long',
+          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+        },
+        {
+          title: 'Замёточная строчка',
+          purpose: 'Временная фиксация подогнутого края: низа изделия, рукава, кармана или пояса перед утюжкой.',
+          params: '10–30 мм; прокладывается параллельно срезу.',
+          kind: 'tack',
+          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+        },
+        {
+          title: 'Вымёточная строчка',
+          purpose: 'Фиксация вывернутых деталей и острого края лацкана, борта, воротника или манжеты перед влажно-тепловой обработкой.',
+          params: '5–10 мм; близко к краю, без припосадки.',
+          kind: 'edge',
+          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
+        },
+        {
+          title: 'Копировальная строчка · силки',
+          purpose: 'Перенос контуров, вытачек, карманов и контрольных меток с одной детали на другую.',
+          params: '10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
+          kind: 'tailor',
+          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+        },
+        {
+          title: 'Прямая ручная строчка',
+          purpose: 'Постоянное соединение деталей вручную на небольших участках, где машинная строчка недоступна или нужна особая аккуратность.',
+          params: '2–4 мм; стежки одинаковой длины, нить умеренно натянута.',
+          kind: 'running',
+          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
+        },
+        {
+          title: 'Шов «назад иголку»',
+          purpose: 'Прочная ручная строчка для соединения деталей, ремонта и декоративной отделки. По прочности близка к машинной.',
+          params: '2–4 мм; игла возвращается к концу предыдущего стежка.',
+          kind: 'back',
+          video: video('iB9Y2GNH-cA', 'Видео: шов «назад иголку»')
+        }
+      ],
+
+      oblique: [
+        {
+          title: 'Косая намёточная строчка',
+          purpose: 'Временное соединение деталей, которым нужна более надёжная фиксация, чем при прямой намётке.',
+          params: '7–20 мм; наклон примерно 30° к линии строчки.',
+          kind: 'oblique-baste',
+          video: video('xvxqtc8thRg', 'Видео: базовые ручные швы')
+        },
+        {
+          title: 'Косая вымёточная строчка',
+          purpose: 'Удерживает край лацкана, борта, воротника или манжеты после выворачивания и не даёт ему смещаться при утюжке.',
+          params: '5–10 мм; одинаковый наклон и отступ от края.',
+          kind: 'oblique-edge',
+          video: video(
+            'zakruti',
+            'Видео: как вымётывать косыми стежками',
+            'https://zakruti.com/ru/fashion/modapractic/video-9241'
+          )
+        },
+        {
+          title: 'Обмёточная строчка',
+          purpose: 'Предохраняет срезы от осыпания, когда нет оверлока. Может соединять кромки или оформлять открытый край.',
+          params: '5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
+          kind: 'overcast',
+          video: video('xvxqtc8thRg', 'Видео: обработка края вручную')
+        },
+        {
+          title: 'Подшивочная строчка',
+          purpose: 'Закрепляет подогнутый край низа брюк, юбки, рукава или подкладки почти незаметными стежками.',
+          params: '3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
+          kind: 'blind',
+          video: video('xvxqtc8thRg', 'Видео: подшивочные и косые стежки')
+        },
+        {
+          title: 'Стёганая строчка',
+          purpose: 'Соединяет основной материал с прокладкой или утеплителем и одновременно формирует рельефную поверхность.',
+          params: '5–10 мм; ряды параллельные или по рисунку.',
+          kind: 'quilting',
+          video: video('Hl-KgDqrILg', 'Видео: ручная стёжка')
+        },
+        {
+          title: 'Штуковочная строчка',
+          purpose: 'Маскирует небольшие разрывы и соединяет края разреза так, чтобы восстановить рисунок и фактуру ткани.',
+          params: 'Очень мелкие косые стежки; нить в цвет ткани.',
+          kind: 'darning',
+          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
+        }
+      ],
+
+      machine: [
+        {
+          title: 'Прямая машинная строчка',
+          purpose: 'Базовое стачивание неэластичных тканей: соединение деталей, рельефы, отстрочка и закрепление швов.',
+          params: 'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
+          kind: 'machine-straight',
+          video: video('KQ6LkNiBiLw', 'Видео: 10 базовых машинных швов')
+        },
+        {
+          title: 'Зигзаг',
+          purpose: 'Обмётывание срезов, пришивание резинки, штопка и декоративная отделка. Помогает краю не осыпаться.',
+          params: 'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
+          kind: 'zigzag',
+          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и отделочный шов')
+        },
+        {
+          title: 'Тройная прямая',
+          purpose: 'Усиленный эластичный шов для шаговых и боковых швов, спортивной одежды и участков с нагрузкой.',
+          params: 'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
+          kind: 'triple',
+          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
+        },
+        {
+          title: 'Имитация оверлока',
+          purpose: 'Одновременно стачивает и обмётывает срез. Подходит для трикотажа и обработки припусков на бытовой машине.',
+          params: 'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
+          kind: 'overlock',
+          video: video('KQ6LkNiBiLw', 'Видео: обработка срезов на машине')
+        },
+        {
+          title: 'Потайная строчка',
+          purpose: 'Подшивает низ изделия так, чтобы с лицевой стороны были видны только едва заметные точки захвата.',
+          params: 'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
+          kind: 'machine-blind',
+          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
+        },
+        {
+          title: 'Эластичная строчка',
+          purpose: 'Соединяет растяжимые материалы и не рвётся при движении. Используется в спортивной и бельевой одежде.',
+          params: 'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
+          kind: 'stretch',
+          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и эластичные швы')
+        },
+        {
+          title: 'Петля для пуговицы',
+          purpose: 'Создаёт аккуратное отверстие с закрепками для пуговицы. Размер выбирают по диаметру пуговицы.',
+          params: 'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
+          kind: 'buttonhole',
+          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
+        },
+        {
+          title: 'Пришивание пуговицы',
+          purpose: 'Закрепляет пуговицу на машине с двумя или четырьмя отверстиями быстро и одинаково.',
+          params: 'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
+          kind: 'button',
+          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
+        }
+      ]
+    };
+
+    function stitchSVG(kind){
+      const thread = '#a75f4d';
+      const dark = '#754d35';
+      const guide = '#c6aa92';
+      const machine = '#477c8a';
+
+      const line = (
+        x1,
+        y1,
+        x2,
+        y2,
+        color = thread,
+        width = 4,
+        dash = ''
+      ) =>
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+          stroke="${color}" stroke-width="${width}" stroke-linecap="round"
+          ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; 
+
+      const dots = [40,78,116,154,192,230,268]
+        .map(x => `<circle cx="${x}" cy="80" r="3" fill="${dark}"/>`)
+        .join('');
+
+      let inner = '';
+
+      if(kind === 'baste' || kind === 'baste-long' || kind === 'running'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[40,78,116,154,192,230,268]
+            .map(x => line(
+              x,80,
+              x + (kind === 'baste-long' ? 28 : 20),
+              80,
+              thread,4
+            ))
+            .join('')}
+          ${dots}
+        `;
+      }
+
+      if(kind === 'tack'){
+        inner = `
+          ${line(32,62,288,62,guide,1,'4 6')}
+          ${line(32,98,288,98,guide,1,'4 6')}
+          ${[44,88,132,176,220,264]
+            .map(x => line(x,62,x,98,thread,4))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'edge'){
+        inner = `
+          ${line(32,56,288,56,guide,1,'4 6')}
+          ${[42,76,110,144,178,212,246,280]
+            .map(x => line(x,56,x+15,91,thread,4))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'tailor'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[50,102,154,206,258]
+            .map(x =>
+              `<path d="M${x} 80 q15 -26 30 0"
+                fill="none" stroke="${thread}" stroke-width="4"
+                stroke-linecap="round"/>`
+            )
+            .join('')}
+        `;
+      }
+
+      if(kind === 'back'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[42,80,118,156,194,232,270]
+            .map(x => line(x,80,x+28,80,thread,4))
+            .join('')}
+          ${[70,108,146,184,222,260]
+            .map(x => line(x,80,x-8,80,dark,2))
+            .join('')}
+        `;
+      }
+
+      if(
+        kind === 'oblique-baste' ||
+        kind === 'oblique-edge' ||
+        kind === 'overcast' ||
+        kind === 'blind' ||
+        kind === 'darning'
+      ){
+        inner = `
+          ${line(32,102,288,102,guide,1,'4 6')}
+          ${[42,77,112,147,182,217,252,287]
+            .map(x => line(x,108,x+17,66,thread,4))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'quilting'){
+        inner = `
+          ${line(34,58,286,58,guide,1,'4 6')}
+          ${line(34,102,286,102,guide,1,'4 6')}
+          ${[45,85,125,165,205,245,285]
+            .map(x => line(x,58,x-20,102,thread,3))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'machine-straight'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[44,76,108,140,172,204,236,268]
+            .map(x => line(x,80,x+20,80,machine,4))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'zigzag' || kind === 'stretch'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[40,72,104,136,168,200,232,264]
+            .map((x,i) =>
+              `<line x1="${x}" y1="80" x2="${x+16}"
+                y2="${i % 2 ? 106 : 54}"
+                stroke="${machine}" stroke-width="4"
+                stroke-linecap="round"/>`
+            )
+            .join('')}
+        `;
+      }
+
+      if(kind === 'triple'){
+        inner = `
+          ${line(32,68,288,68,machine,3)}
+          ${line(32,80,288,80,machine,3)}
+          ${line(32,92,288,92,machine,3)}
+        `;
+      }
+
+      if(kind === 'overlock'){
+        inner = `
+          ${line(32,80,288,80,guide,1,'4 6')}
+          ${[42,78,114,150,186,222,258]
+            .map(x =>
+              `<path d="M${x} 80 q8 -24 16 0 q8 24 16 0"
+                fill="none" stroke="${machine}" stroke-width="3"/>`
+            )
+            .join('')}
+        `;
+      }
+
+      if(kind === 'machine-blind'){
+        inner = `
+          ${line(32,58,288,58,machine,3)}
+          ${line(32,102,288,102,guide,1,'4 6')}
+          ${[52,100,148,196,244]
+            .map(x => line(x,58,x+9,102,machine,3))
+            .join('')}
+        `;
+      }
+
+      if(kind === 'buttonhole'){
+        inner = `
+          <rect x="76" y="51" width="168" height="58" rx="28"
+            fill="none" stroke="${machine}" stroke-width="8"/>
+          <rect x="100" y="66" width="120" height="28" rx="14"
+            fill="#f2e7dc"/>
+        `;
+      }
+
+      if(kind === 'button'){
+        inner = `
+          <circle cx="160" cy="80" r="37"
+            fill="#f7efe7" stroke="${machine}" stroke-width="4"/>
+          <circle cx="147" cy="69" r="5" fill="${machine}"/>
+          <circle cx="173" cy="69" r="5" fill="${machine}"/>
+          <circle cx="147" cy="91" r="5" fill="${machine}"/>
+          <circle cx="173" cy="91" r="5" fill="${machine}"/>
+          ${line(147,69,173,91,thread,3)}
+          ${line(173,69,147,91,thread,3)}
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 320 160" role="img" aria-label="Схема ${kind}">
+          <rect x="16" y="20" width="288" height="116" rx="16" fill="#f2e7dc"/>
+          <path d="M16 52H304M16 80H304M16 108H304"
+            stroke="#d9c8b8" stroke-width="1" opacity=".55"/>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function illustrationSVG(kind){
+      const isMachine =
+        kind.startsWith('machine') ||
+        ['zigzag','stretch','triple','overlock','buttonhole','button']
+          .includes(kind);
+
+      const color = isMachine ? '#477c8a' : '#a75f4d';
+
+      const extra =
+        kind === 'buttonhole'
+          ? `
+            <rect x="104" y="57" width="112" height="45" rx="22"
+              fill="#d8c2b0" stroke="#754d35" stroke-width="3"/>
+            <path d="M126 80h68"
+              stroke="#a75f4d" stroke-width="5" stroke-linecap="round"/>
+          `
+          : kind === 'button'
+            ? `
+              <circle cx="160" cy="80" r="31"
+                fill="#efe1d2" stroke="#754d35" stroke-width="4"/>
+              <circle cx="149" cy="70" r="4" fill="#477c8a"/>
+              <circle cx="171" cy="70" r="4" fill="#477c8a"/>
+              <circle cx="149" cy="91" r="4" fill="#477c8a"/>
+              <circle cx="171" cy="91" r="4" fill="#477c8a"/>
+            `
+            : `
+              <path d="M48 94 Q92 42 136 94 T224 94"
+                fill="none" stroke="${color}" stroke-width="6"
+                stroke-linecap="round"/>
+              <path d="M48 112 Q92 60 136 112 T224 112"
+                fill="none" stroke="#d8c2af" stroke-width="3"
+                stroke-dasharray="3 8"/>
+            `;
+
+      return `
+        <svg viewBox="0 0 320 160" role="img"
+             aria-label="Мини-иллюстрация ткани и ${kind}">
+          <rect x="18" y="27" width="284" height="106" rx="16"
+            fill="#fbf8f3" stroke="#e6dfd5"/>
+          <path d="M22 51H298M22 77H298M22 103H298"
+            stroke="#e5d7ca" stroke-width="1"/>
+          ${extra}
+          <path d="M252 33L220 118"
+            stroke="#77706a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M252 33L220 118"
+            stroke="#fff" stroke-width="1.5" opacity=".75"/>
+          <circle cx="219" cy="121" r="5" fill="${color}"/>
+        </svg>
+      `;
+    }
+
+    function videoMarkup(item){
+      const currentVideo = item.video;
+
+      if(!currentVideo || currentVideo.id === 'zakruti'){
+        const target =
+          currentVideo?.link ||
+          'https://www.youtube.com/results?search_query=' +
+          encodeURIComponent(item.title + ' как шить');
+
+        return `
+          <div class="video-frame">
+            <div class="video-fallback">
+              <strong>Видеоурок для этого приёма</strong>
+              <span>
+                Откройте подборку источников и выберите видео
+                по названию стежка.
+              </span>
+            </div>
+          </div>
+
+          <div class="video-actions">
+            <span>Видео-поиск</span>
+            <a class="video-link"
+               href="${target}"
+               target="_blank"
+               rel="noopener">
+              ${currentVideo?.link ? 'Открыть урок ↗' : 'Найти на YouTube ↗'}
+            </a>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="video-frame">
+          <iframe
+            loading="lazy"
+            src="https://www.youtube-nocookie.com/embed/${currentVideo.id}?rel=0"
+            title="${currentVideo.label}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-actions">
+          <span>${currentVideo.label}</span>
+          <a class="video-link"
+             href="https://www.youtube.com/watch?v=${currentVideo.id}"
+             target="_blank"
+             rel="noopener">
+            Открыть на YouTube ↗
+          </a>
+        </div>
+      `;
+    }
+
+    function render(category){
+      const grid = document.getElementById('grid-' + category);
+
+      grid.innerHTML = data[category]
+        .map((item,index) => `
+          <article
+            class="card"
+            data-search="${(
+              item.title + ' ' +
+              item.purpose + ' ' +
+              item.params
+            ).toLowerCase()}">
+
+            <div class="card-top">
+              <div>
+                <div class="card-num">
+                  ${String(index + 1).padStart(2,'0')}
+                </div>
+                <h3>${item.title}</h3>
+              </div>
+
+              <span class="type-pill ${category}">
+                ${
+                  category === 'direct'
+                    ? 'ручной · прямой'
+                    : category === 'oblique'
+                      ? 'ручной · косой'
+                      : 'машинный'
+                }
+              </span>
+            </div>
+
+            <div class="card-body">
+              <p class="purpose">${item.purpose}</p>
+
+              <p class="params">
+                <b>Параметры:</b> ${item.params}
+              </p>
+
+              <div class="visuals">
+                <figure>
+                  <div class="figure-box">
+                    ${illustrationSVG(item.kind)}
+                  </div>
+                  <figcaption class="figure-caption">
+                    Иллюстрация приёма
+                  </figcaption>
+                </figure>
+
+                <figure>
+                  <div class="figure-box">
+                    ${stitchSVG(item.kind)}
+                  </div>
+                  <figcaption class="figure-caption">
+                    Схема стежка
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="video">
+                <div class="figure-caption">
+                  ПОСМОТРЕТЬ ВЫПОЛНЕНИЕ
+                </div>
+                ${videoMarkup(item)}
+              </div>
+            </div>
+          </article>
+        `)
+        .join('');
+    }
+
+    Object.keys(data).forEach(render);
+
+    const search = document.getElementById('search');
+    const clear = document.getElementById('clearSearch');
+    const empty = document.getElementById('empty');
+
+    function filter(){
+      const query = search.value.trim().toLowerCase();
+
+      clear.classList.toggle('show', Boolean(query));
+
+      let visible = 0;
+
+      document
+        .querySelectorAll('.section.active .card')
+        .forEach(card => {
+          const show =
+            !query || card.dataset.search.includes(query);
+
+          card.style.display = show ? '' : 'none';
+
+          if(show) visible++;
+        });
+
+      empty.style.display = visible ? 'none' : 'block';
+    }
+
+    search.addEventListener('input', filter);
+
+    clear.addEventListener('click', () => {
+      search.value = '';
+      filter();
+      search.focus();
+    });
+
+    document.querySelectorAll('.tab').forEach(button => {
+      button.addEventListener('click', () => {
+        document
+          .querySelectorAll('.tab')
+          .forEach(item => item.classList.remove('active'));
+
+        document
+          .querySelectorAll('.section')
+          .forEach(item => item.classList.remove('active'));
+
+        button.classList.add('active');
+
+        document
+          .getElementById(button.dataset.tab)
+          .classList.add('active');
+
+        search.value = '';
+        filter();
+
+        window.scrollTo({
+          top: document.querySelector('main').offsetTop - 18,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
 </body>
 </html>
