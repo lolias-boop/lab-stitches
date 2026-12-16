@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Потайная строчка — схема машинной строчки</title><desc id="d">Подгибка: игла периодически захватывает только край сгиба</desc>
+<defs>
+ <pattern id="weave" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#799260"/><path d="M0 5h20M5 0v20M0 15h20M15 0v20" stroke="#a9bb8d" stroke-width="1" opacity=".38"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#1c2816" flood-opacity=".18"/></filter>
+ <style>text{font-family:Arial,'Noto Sans',sans-serif;fill:#222} .small{font-size:27px;fill:#5c6257} .label{font-size:25px;font-weight:700;fill:#3c4935} .title{font-size:48px;font-weight:700} .thread{fill:none;stroke:#611f19;stroke-width:8;stroke-linecap:round;stroke-linejoin:round} .thin{fill:none;stroke:#611f19;stroke-width:4;stroke-linecap:round;stroke-linejoin:round} .guide{fill:none;stroke:#3b4c34;stroke-width:3;stroke-dasharray:10 11;opacity:.7} .cut{stroke:#f5f1e7;stroke-width:5;stroke-dasharray:12 9} .needle{fill:#dce4cc;stroke:#344430;stroke-width:3} .point{fill:#611f19;stroke:#fffdf7;stroke-width:3} </style>
+</defs>
+<rect width="1600" height="900" fill="#f5f1eb"/><rect x="55" y="48" width="1490" height="804" rx="26" fill="#fffdfa" stroke="#d6cfbf" stroke-width="2"/>
+<text x="115" y="128" class="title">Потайная строчка</text><text x="115" y="170" class="small">Подгибка: игла периодически захватывает только край сгиба</text>
+<g filter="url(#shadow)"><rect x="215" y="255" width="1170" height="410" rx="10" fill="url(#weave)" stroke="#3c4935" stroke-width="4"/><path d="M245 505H1355" stroke="#dbe4cc" stroke-width="124" opacity=".95"/><path d="M245 445H1355" stroke="#496044" stroke-width="5"/><text x="270" y="417" class="label">Сгиб подгибки</text><path d="M275 560 H370 L392 445 L420 560 H520 L542 445 L570 560 H670 L692 445 L720 560 H820 L842 445 L870 560 H970 L992 445 L1020 560 H1120 L1142 445 L1170 560 H1300" class="thread"/><g class="point"><circle cx="392" cy="445" r="7"/><circle cx="542" cy="445" r="7"/><circle cx="692" cy="445" r="7"/><circle cx="842" cy="445" r="7"/><circle cx="992" cy="445" r="7"/><circle cx="1142" cy="445" r="7"/></g><text x="275" y="620" class="small">Большая часть стежка остаётся внутри подгибки</text></g>
+<line x1="115" y1="730" x2="1485" y2="730" stroke="#ded6c8" stroke-width="2"/>
+<circle cx="130" cy="770" r="8" fill="#611f19"/><text x="150" y="779" class="small">Красная линия — ход верхней нити / видимый рисунок строчки</text>
+<text x="115" y="824" class="small">Нужна потайная лапка; захват по сгибу регулируют так, чтобы на лицевой стороне были видны лишь точки.</text>
+</svg>
