@@ -724,243 +724,204 @@
     const video = (id, label, link = '') => ({id, label, link});
 
     const data = {
-      direct: [
-        {
-          title:'Смёточная строчка',
-          purpose:'Временное соединение двух или нескольких деталей перед примеркой или машинной строчкой. После окончательной обработки удаляется.',
-          params:'15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
-          photo:'Hand_sewing_stitches.jpg',
-          diagram:'Running_stitch.gif',
-          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
-        },
-        {
-          title:'Намёточная строчка',
-          purpose:'Временное соединение мелкой детали с крупной: кармана с полочкой, рукава с проймой или воротника с горловиной.',
-          params:'30–50 мм; стежки длинные, слабо затянутые.',
-          photo:'Basting_(PSF).png',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
-        },
-        {
-          title:'Замёточная строчка',
-          purpose:'Временная фиксация подогнутого края: низа изделия, рукава, кармана или пояса перед утюжкой.',
-          params:'10–30 мм; прокладывается параллельно срезу.',
-          photo:'Basted_fabric_right_side.jpg',
-          diagram:'Basting_(PSF).png',
-          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
-        },
-        {
-          title:'Вымёточная строчка',
-          purpose:'Фиксация вывернутых деталей и острого края лацкана, борта, воротника или манжеты перед влажно-тепловой обработкой.',
-          params:'5–10 мм; близко к краю, без припосадки.',
-          photo:'Backstitch_hem.jpg',
-          diagram:'Fig._57_Ladder_Hem-stitch.png',
-          video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
-        },
-        {
-          title:'Копировальная строчка · силки',
-          purpose:'Перенос контуров, вытачек, карманов и контрольных меток с одной детали на другую.',
-          params:'10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
-          photo:'Basting_(PSF).png',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
-        },
-        {
-          title:'Прямая ручная строчка',
-          purpose:'Постоянное соединение деталей вручную на небольших участках, где машинная строчка недоступна или нужна особая аккуратность.',
-          params:'2–4 мм; стежки одинаковой длины, нить умеренно натянута.',
-          photo:'Hand_Stitches_-_Straight_Stitch.png',
-          diagram:'Running_stitch.gif',
-          video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
-        },
-        {
-          title:'Шов «назад иголку»',
-          purpose:'Прочная ручная строчка для соединения деталей, ремонта и декоративной отделки. По прочности близка к машинной.',
-          params:'2–4 мм; игла возвращается к концу предыдущего стежка.',
-          photo:'Backstitch_hem.jpg',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('iB9Y2GNH-cA','Видео: шов «назад иголку»')
-        }
-      ],
+  direct: [
+    {
+      title:'Смёточная строчка',
+      purpose:'Временное соединение двух или нескольких деталей перед примеркой или машинной строчкой. После окончательной обработки удаляется.',
+      params:'15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
+      photo:'Hand_sewing_stitches.jpg',
+      diagram:'schemes/direct/smetochnaya.jpg',
+      video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
+    },
+    {
+      title:'Намёточная строчка',
+      purpose:'Временное соединение мелкой детали с крупной: кармана с полочкой, рукава с проймой или воротника с горловиной.',
+      params:'30–50 мм; стежки длинные, слабо затянутые.',
+      photo:'Basting_(PSF).png',
+      diagram:'schemes/direct/nametochnaya.jpg',
+      video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
+    },
+    {
+      title:'Замёточная строчка',
+      purpose:'Временная фиксация подогнутого края: низа изделия, рукава, кармана или пояса перед утюжкой.',
+      params:'10–30 мм; прокладывается параллельно срезу.',
+      photo:'Basted_fabric_right_side.jpg',
+      diagram:'schemes/direct/zametochnaya.jpg',
+      video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
+    },
+    {
+      title:'Вымёточная строчка',
+      purpose:'Фиксация вывернутых деталей и острого края лацкана, борта, воротника или манжеты перед влажно-тепловой обработкой.',
+      params:'5–10 мм; близко к краю, без припосадки.',
+      photo:'Backstitch_hem.jpg',
+      diagram:'schemes/direct/vymetochnaya.jpg',
+      video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
+    },
+    {
+      title:'Копировальная строчка · силки',
+      purpose:'Перенос контуров, вытачек, карманов и контрольных меток с одной детали на другую.',
+      params:'10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
+      photo:'Basting_(PSF).png',
+      diagram:'schemes/direct/kopirovalnaya-1.jpg',
+      video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
+    },
+    {
+      title:'Прямая ручная строчка',
+      purpose:'Постоянное соединение деталей вручную на небольших участках, где машинная строчка недоступна или нужна особая аккуратность.',
+      params:'2–4 мм; стежки одинаковой длины, нить умеренно натянута.',
+      photo:'Hand_Stitches_-_Straight_Stitch.png',
+      diagram:'schemes/direct/ruchnaya.jpeg',
+      video:video('EGfRN0Jue2M','Видео: ручные базовые стежки')
+    },
+    {
+      title:'Шов «назад иголку»',
+      purpose:'Прочная ручная строчка для соединения деталей, ремонта и декоративной отделки. По прочности близка к машинной.',
+      params:'2–4 мм; игла возвращается к концу предыдущего стежка.',
+      photo:'Backstitch_hem.jpg',
+      diagram:'schemes/direct/ruchnaya.jpeg',
+      video:video('iB9Y2GNH-cA','Видео: шов «назад иголку»')
+    }
+  ],
 
-      oblique: [
-        {
-          title:'Косая намёточная строчка',
-          purpose:'Временное соединение деталей, которым нужна более надёжная фиксация, чем при прямой намётке.',
-          params:'7–20 мм; наклон примерно 30° к линии строчки.',
-          photo:'Hand_sewing_stitches.jpg',
-          diagram:'Merrow whip stitch.JPeG',
-          video:video('xvxqtc8thRg','Видео: базовые ручные швы')
-        },
-        {
-          title:'Косая вымёточная строчка',
-          purpose:'Удерживает край лацкана, борта, воротника или манжеты после выворачивания и не даёт ему смещаться при утюжке.',
-          params:'5–10 мм; одинаковый наклон и отступ от края.',
-          photo:'Backstitch_hem.jpg',
-          diagram:'Fig._57_Ladder_Hem-stitch.png',
-          video:video(
-            'zakruti',
-            'Видео: как вымётывать косыми стежками',
-            'https://zakruti.com/ru/fashion/modapractic/video-9241'
-          )
-        },
-        {
-          title:'Обмёточная строчка',
-          purpose:'Предохраняет срезы от осыпания, когда нет оверлока. Может соединять кромки или оформлять открытый край.',
-          params:'5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
-          photo:'Merrow whip stitch.JPeG',
-          diagram:'Button hole stitch.jpg',
-          video:video('xvxqtc8thRg','Видео: обработка края вручную')
-        },
-        {
-          title:'Подшивочная строчка',
-          purpose:'Закрепляет подогнутый край низа брюк, юбки, рукава или подкладки почти незаметными стежками.',
-          params:'3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
-          photo:'Fig._57_Ladder_Hem-stitch.png',
-          diagram:'Hand_sewing_stitches.jpg',
-          video:video('xvxqtc8thRg','Видео: подшивочные и косые стежки')
-        },
-        {
-          title:'Стёганая строчка',
-          purpose:'Соединяет основной материал с прокладкой или утеплителем и одновременно формирует рельефную поверхность.',
-          params:'5–10 мм; ряды параллельные или по рисунку.',
-          photo:'Hand_sewing_stitches.jpg',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('Hl-KgDqrILg','Видео: ручная стёжка')
-        },
-        {
-          title:'Штуковочная строчка',
-          purpose:'Маскирует небольшие разрывы и соединяет края разреза так, чтобы восстановить рисунок и фактуру ткани.',
-          params:'Очень мелкие косые стежки; нить в цвет ткани.',
-          photo:'Basting_(PSF).png',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
-        }
-      ],
+  oblique: [
+    {
+      title:'Косая намёточная строчка',
+      purpose:'Временное соединение деталей, которым нужна более надёжная фиксация, чем при прямой намётке.',
+      params:'7–20 мм; наклон примерно 30° к линии строчки.',
+      photo:'Hand_sewing_stitches.jpg',
+      diagram:'schemes/oblique/kosaya-nametochnaya.jpg',
+      video:video('xvxqtc8thRg','Видео: базовые ручные швы')
+    },
+    {
+      title:'Косая вымёточная строчка',
+      purpose:'Удерживает край лацкана, борта, воротника или манжеты после выворачивания и не даёт ему смещаться при утюжке.',
+      params:'5–10 мм; одинаковый наклон и отступ от края.',
+      photo:'Backstitch_hem.jpg',
+      diagram:'schemes/oblique/kosaya-vymetochnaya.jpg',
+      video:video(
+        'zakruti',
+        'Видео: как вымётывать косыми стежками',
+        'https://zakruti.com/ru/fashion/modapractic/video-9241'
+      )
+    },
+    {
+      title:'Обмёточная строчка',
+      purpose:'Предохраняет срезы от осыпания, когда нет оверлока. Может соединять кромки или оформлять открытый край.',
+      params:'5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
+      photo:'Merrow whip stitch.JPeG',
+      diagram:'schemes/oblique/kosaya-obmetochnaya.jpg',
+      video:video('xvxqtc8thRg','Видео: обработка края вручную')
+    },
+    {
+      title:'Подшивочная строчка',
+      purpose:'Закрепляет подогнутый край низа брюк, юбки, рукава или подкладки почти незаметными стежками.',
+      params:'3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
+      photo:'Fig._57_Ladder_Hem-stitch.png',
+      diagram:'schemes/oblique/kosaya-podshivochnaya.jpg',
+      video:video('xvxqtc8thRg','Видео: подшивочные и косые стежки')
+    },
+    {
+      title:'Стёганая строчка',
+      purpose:'Соединяет основной материал с прокладкой или утеплителем и одновременно формирует рельефную поверхность.',
+      params:'5–10 мм; ряды параллельные или по рисунку.',
+      photo:'Hand_sewing_stitches.jpg',
+      diagram:'schemes/oblique/kosaya-stegalnaya.jpg',
+      video:video('Hl-KgDqrILg','Видео: ручная стёжка')
+    },
+    {
+      title:'Штуковочная строчка',
+      purpose:'Маскирует небольшие разрывы и соединяет края разреза так, чтобы восстановить рисунок и фактуру ткани.',
+      params:'Очень мелкие косые стежки; нить в цвет ткани.',
+      photo:'Basting_(PSF).png',
+      diagram:'schemes/oblique/kosaya-shtukovochnaya.jpg',
+      video:video('xvxqtc8thRg','Видео: ручные швы и обработка края')
+    }
+  ],
 
-      machine: [
-        {
-          title:'Прямая машинная строчка',
-          purpose:'Базовое стачивание неэластичных тканей: соединение деталей, рельефы, отстрочка и закрепление швов.',
-          params:'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
-          photo:'EB1911 Sewing Machine - lock stitch.jpg',
-          diagram:'Coser.PNG',
-          video:video('KQ6LkNiBiLw','Видео: 10 базовых машинных швов')
-        },
-        {
-          title:'Зигзаг',
-          purpose:'Обмётывание срезов, пришивание резинки, штопка и декоративная отделка. Помогает краю не осыпаться.',
-          params:'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
-          photo:'Coser.PNG',
-          diagram:'Coser.PNG',
-          video:video('t7d5LSEmerc','Видео: прямой, зигзаг и отделочный шов')
-        },
-        {
-          title:'Тройная прямая',
-          purpose:'Усиленный эластичный шов для шаговых и боковых швов, спортивной одежды и участков с нагрузкой.',
-          params:'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
-          photo:'Hand_Stitches_-_Straight_Stitch.png',
-          diagram:'Hand_Stitches_-_Straight_Stitch.png',
-          video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
-        },
-        {
-          title:'Имитация оверлока',
-          purpose:'Одновременно стачивает и обмётывает срез. Подходит для трикотажа и обработки припусков на бытовой машине.',
-          params:'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
-          photo:'Coser.PNG',
-          diagram:'Coverstitch-example.jpg',
-          video:video('KQ6LkNiBiLw','Видео: обработка срезов на машине')
-        },
-        {
-          title:'Потайная строчка',
-          purpose:'Подшивает низ изделия так, чтобы с лицевой стороны были видны только едва заметные точки захвата.',
-          params:'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
-          photo:'Coverstitch-example.jpg',
-          diagram:'Hand_sewing_stitches.jpg',
-          video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
-        },
-        {
-          title:'Эластичная строчка',
-          purpose:'Соединяет растяжимые материалы и не рвётся при движении. Используется в спортивной и бельевой одежде.',
-          params:'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
-          photo:'Decorative-coverstitch-example.jpg',
-          diagram:'Coser.PNG',
-          video:video('t7d5LSEmerc','Видео: прямой, зигзаг и эластичные швы')
-        },
-        {
-          title:'Петля для пуговицы',
-          purpose:'Создаёт аккуратное отверстие с закрепками для пуговицы. Размер выбирают по диаметру пуговицы.',
-          params:'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
-          photo:'Button hole stitch.jpg',
-          diagram:'Bound buttonhole.jpg',
-          video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
-        },
-        {
-          title:'Пришивание пуговицы',
-          purpose:'Закрепляет пуговицу на машине с двумя или четырьмя отверстиями быстро и одинаково.',
-          params:'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
-          photo:'Bound buttonhole.jpg',
-          diagram:'Button hole stitch.jpg',
-          video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
-        }
-      ]
-    };
+  machine: [
+    {
+      title:'Прямая машинная строчка',
+      purpose:'Базовое стачивание неэластичных тканей: соединение деталей, рельефы, отстрочка и закрепление швов.',
+      params:'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
+      photo:'EB1911 Sewing Machine - lock stitch.jpg',
+      diagram:'schemes/machine/01-pryamaya.svg',
+      video:video('KQ6LkNiBiLw','Видео: 10 базовых машинных швов')
+    },
+    {
+      title:'Зигзаг',
+      purpose:'Обмётывание срезов, пришивание резинки, штопка и декоративная отделка. Помогает краю не осыпаться.',
+      params:'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
+      photo:'Coser.PNG',
+      diagram:'schemes/machine/02-zigzag.svg',
+      video:video('t7d5LSEmerc','Видео: прямой, зигзаг и отделочный шов')
+    },
+    {
+      title:'Тройная прямая',
+      purpose:'Усиленный эластичный шов для шаговых и боковых швов, спортивной одежды и участков с нагрузкой.',
+      params:'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
+      photo:'Hand_Stitches_-_Straight_Stitch.png',
+      diagram:'schemes/machine/03-trojnaya.svg',
+      video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
+    },
+    {
+      title:'Имитация оверлока',
+      purpose:'Одновременно стачивает и обмётывает срез. Подходит для трикотажа и обработки припусков на бытовой машине.',
+      params:'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
+      photo:'Coser.PNG',
+      diagram:'schemes/machine/04-overlock.svg',
+      video:video('KQ6LkNiBiLw','Видео: обработка срезов на машине')
+    },
+    {
+      title:'Потайная строчка',
+      purpose:'Подшивает низ изделия так, чтобы с лицевой стороны были видны только едва заметные точки захвата.',
+      params:'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
+      photo:'Coverstitch-example.jpg',
+      diagram:'schemes/machine/05-potajnaya.svg',
+      video:video('KQ6LkNiBiLw','Видео: базовые машинные строчки')
+    },
+    {
+      title:'Эластичная строчка',
+      purpose:'Соединяет растяжимые материалы и не рвётся при движении. Используется в спортивной и бельевой одежде.',
+      params:'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
+      photo:'Decorative-coverstitch-example.jpg',
+      diagram:'schemes/machine/06-elastichnaya.svg',
+      video:video('t7d5LSEmerc','Видео: прямой, зигзаг и эластичные швы')
+    },
+    {
+      title:'Петля для пуговицы',
+      purpose:'Создаёт аккуратное отверстие с закрепками для пуговицы. Размер выбирают по диаметру пуговицы.',
+      params:'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
+      photo:'Button hole stitch.jpg',
+      diagram:'schemes/machine/07-petlya.svg',
+      video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
+    },
+    {
+      title:'Пришивание пуговицы',
+      purpose:'Закрепляет пуговицу на машине с двумя или четырьмя отверстиями быстро и одинаково.',
+      params:'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
+      photo:'Bound_buttonhole.jpg',
+      diagram:'schemes/machine/08-pugovica.svg',
+      video:video('1SoYaIo_KBw','Видео: петли и пуговицы')
+    }
+  ]
+};
 
-    const commonsImages = {
-      'Running_stitch.gif':
-        'https://upload.wikimedia.org/wikipedia/commons/5/5a/Running_stitch.gif',
-
-      'Hand_sewing_stitches.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/f/fd/Hand_sewing_stitches.jpg',
-
-      'Hand_Stitches_-_Straight_Stitch.png':
-        'https://upload.wikimedia.org/wikipedia/commons/b/bf/Hand_Stitches_-_Straight_Stitch.png',
-
-      'Basting_(PSF).png':
-        'https://upload.wikimedia.org/wikipedia/commons/4/41/Basting_%28PSF%29.png',
-
-      'Backstitch_hem.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/c/c6/Backstitch_hem.jpg',
-
-      'Basted_fabric_right_side.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/0/07/Basted_fabric_right_side.jpg',
-
-      'Bound_buttonhole.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/e/e1/Bound_buttonhole.jpg',
-
-      'Button hole stitch.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/8/83/Button_hole_stitch.jpg',
-
-      'Coser.PNG':
-        'https://upload.wikimedia.org/wikipedia/commons/8/82/Coser.PNG',
-
-      'Coverstitch-example.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/5/52/Coverstitch-example.jpg',
-
-      'EB1911 Sewing Machine - lock stitch.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/7/7e/EB1911_Sewing_Machine_-_lock_stitch.jpg',
-
-      'Decorative-coverstitch-example.jpg':
-        'https://upload.wikimedia.org/wikipedia/commons/2/22/Decorative-coverstitch-example.jpg',
-
-      'Fig._57_Ladder_Hem-stitch.png':
-        'https://upload.wikimedia.org/wikipedia/commons/4/4f/Fig._57_Ladder_Hem-stitch.png',
-
-      'Merrow whip stitch.JPeG':
-        'https://upload.wikimedia.org/wikipedia/commons/6/6e/Merrow_whip_stitch.JPeG'
-    };
 
     function commonsFile(name){
       return commonsImages[name];
     }
 
     function imageMarkup(name, alt){
+      const source = name.startsWith('schemes/')
+        ? name
+        : commonsFile(name);
+
       return `
         <img
           class="reference-image"
-          src="${commonsFile(name)}"
+          src="${source}"
           alt="${alt}"
-          loading="lazy"
+          loading="eager"
           referrerpolicy="no-referrer">
       `;
     }
