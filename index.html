@@ -316,19 +316,6 @@
       .image-modal-preview { max-width: calc(100vw - 36px); max-height: calc(96vh - 66px); }
     }
     .figure-caption { font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
-    .video { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; }
-    .video-frame { position: relative; aspect-ratio: 16/9; border-radius: 13px; overflow: hidden; background: #221b17; }
-    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .video-fallback {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 8px; padding: 20px;
-      text-align: center; color: #fff; background: linear-gradient(135deg, #463127, #1e1713);
-    }
-    .video-fallback span { font-size: 12px; color: #dbc9bb; max-width: 280px; }
-    .video-fallback strong { font-size: 14px; }
-    .video-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 9px; font-size: 12px; color: var(--muted); }
-    .video-link { color: var(--brown); font-weight: 800; text-decoration: none; }
-    .video-link:hover { text-decoration: underline; }
     .empty {
       display: none; text-align: center; border: 1px dashed #cbbcaf; border-radius: 18px;
       padding: 50px 20px; color: var(--muted); background: rgba(255,253,250,.5);
@@ -453,9 +440,7 @@
   </div>
 
   <script>
-    const video = (id, label, link = '') => ({ id, label, link });
-
-    const data = {
+const data = {
       direct: [
         {
           title: 'Смёточная строчка',
@@ -463,7 +448,6 @@
           params: '15–25 мм без посадки; 7–15 мм с посадкой. Нить контрастная.',
           photo: 'examples/direct/smetochnaya.jpg',
           diagram: 'schemes/direct/smetochnaya.jpg',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
         },
         {
           title: 'Намёточная строчка',
@@ -471,7 +455,6 @@
           params: '30–50 мм; стежки длинные, слабо затянутые.',
           photo: 'examples/direct/nametochnaya.png',
           diagram: 'schemes/direct/nametochnaya.jpg',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
         },
         {
           title: 'Замёточная строчка',
@@ -479,7 +462,6 @@
           params: '10–30 мм; прокладывается параллельно срезу.',
           photo: 'examples/direct/zametochnaya.png',
           diagram: 'schemes/direct/zametochnaya.jpg',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
         },
         {
           title: 'Вымёточная строчка',
@@ -487,7 +469,6 @@
           params: '5–10 мм; близко к краю, без припосадки.',
           photo: 'examples/direct/vymetochnaya.png',
           diagram: 'schemes/direct/vymetochnaya.jpg',
-          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
         },
         {
           title: 'Копировальная строчка · силки',
@@ -495,7 +476,6 @@
           params: '10–15 мм; петля 20–30 мм. После разметки нить разрезают.',
           photo: 'examples/direct/kopirovalnaya.jpg',
           diagram: 'schemes/direct/kopirovalnaya-1.jpg',
-          video: video('EGfRN0Jue2M', 'Видео: ручные базовые стежки')
         },
         {
           title: 'Шов «назад иголку»',
@@ -503,7 +483,6 @@
           params: '2–4 мм; игла возвращается к концу предыдущего стежка.',
           photo: 'examples/direct/nazad-igolku.jpg',
           diagram: 'schemes/direct/ruchnaya.jpeg',
-          video: video('iB9Y2GNH-cA', 'Видео: шов «назад иголку»')
         }
       ],
 
@@ -514,7 +493,6 @@
           params: '7–20 мм; наклон примерно 30° к линии строчки.',
           photo: 'examples/oblique/kosaya-nametochnaya.jpg',
           diagram: 'schemes/oblique/kosaya-nametochnaya.jpg',
-          video: video('xvxqtc8thRg', 'Видео: базовые ручные швы')
         },
         {
           title: 'Косая вымёточная строчка',
@@ -522,7 +500,6 @@
           params: '5–10 мм; одинаковый наклон и отступ от края.',
           photo: 'examples/oblique/kosaya-vymetochnaya.jpg',
           diagram: 'schemes/oblique/kosaya-vymetochnaya.jpg',
-          video: video('zakruti', 'Видео: как вымётывать косыми стежками', 'https://zakruti.com/ru/fashion/modapractic/video-9241')
         },
         {
           title: 'Обмёточная строчка',
@@ -530,7 +507,6 @@
           params: '5–10 мм; 3–4 стежка на 10 мм; отступ 3–5 мм.',
           photo: 'examples/oblique/kosaya-obmetochnaya.png',
           diagram: 'schemes/oblique/kosaya-obmetochnaya.jpg',
-          video: video('xvxqtc8thRg', 'Видео: обработка края вручную')
         },
         {
           title: 'Подшивочная строчка',
@@ -538,7 +514,6 @@
           params: '3–7 мм; 2–4 стежка на 10 мм; захватывать 1–2 нити лицевой ткани.',
           photo: 'examples/oblique/podshivochnaya.png',
           diagram: 'schemes/oblique/kosaya-podshivochnaya.jpg',
-          video: video('xvxqtc8thRg', 'Видео: подшивочные и косые стежки')
         },
         {
           title: 'Стёганая строчка',
@@ -546,7 +521,6 @@
           params: '5–10 мм; ряды параллельные или по рисунку.',
           photo: 'examples/oblique/steganaya.jpg',
           diagram: 'schemes/oblique/kosaya-stegalnaya.jpg',
-          video: video('Hl-KgDqrILg', 'Видео: ручная стёжка')
         },
         {
           title: 'Штуковочная строчка',
@@ -554,7 +528,6 @@
           params: 'Очень мелкие косые стежки; нить в цвет ткани.',
           photo: 'examples/oblique/shtukovochnaya.jpg',
           diagram: 'schemes/oblique/kosaya-shtukovochnaya.jpg',
-          video: video('xvxqtc8thRg', 'Видео: ручные швы и обработка края')
         }
       ],
 
@@ -565,7 +538,6 @@
           params: 'Хлопок 2,5–3 мм; шёлк 2 мм; пальтовые ткани 3,5–4 мм.',
           photo: 'examples/machine/pryamaya.jpg',
           diagram: 'schemes/machine/01-pryamaya.svg',
-          video: video('KQ6LkNiBiLw', 'Видео: 10 базовых машинных швов')
         },
         {
           title: 'Зигзаг',
@@ -573,7 +545,6 @@
           params: 'Ширина и длина зависят от ткани; сначала проба на лоскутке.',
           photo: 'examples/machine/zigzag.jpg',
           diagram: 'schemes/machine/02-zigzag.svg',
-          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и отделочный шов')
         },
         {
           title: 'Тройная прямая',
@@ -581,7 +552,6 @@
           params: 'Машина прошивает вперёд–назад; распарывать такой шов сложнее.',
           photo: 'examples/machine/trojnaya-pryamaya.png',
           diagram: 'schemes/machine/03-trojnaya.svg',
-          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
         },
         {
           title: 'Имитация оверлока',
@@ -589,7 +559,6 @@
           params: 'Выбирайте иглу для трикотажа; край ведите по направителю лапки.',
           photo: 'examples/machine/imitaciya-overloka.jpg',
           diagram: 'schemes/machine/04-overlock.svg',
-          video: video('KQ6LkNiBiLw', 'Видео: обработка срезов на машине')
         },
         {
           title: 'Потайная строчка',
@@ -597,7 +566,6 @@
           params: 'Нужна потайная лапка; ширину захвата настройте по толщине подгибки.',
           photo: 'examples/machine/potaynaya.jpg',
           diagram: 'schemes/machine/05-potajnaya.svg',
-          video: video('KQ6LkNiBiLw', 'Видео: базовые машинные строчки')
         },
         {
           title: 'Эластичная строчка',
@@ -605,7 +573,6 @@
           params: 'Подходят узкий зигзаг, молния или специальная эластичная строчка.',
           photo: 'examples/machine/elastichnaya.png',
           diagram: 'schemes/machine/06-elastichnaya.svg',
-          video: video('t7d5LSEmerc', 'Видео: прямой, зигзаг и эластичные швы')
         },
         {
           title: 'Петля для пуговицы',
@@ -613,7 +580,6 @@
           params: 'Длина = диаметр пуговицы + 2–3 мм; перед работой сделайте пробу.',
           photo: 'examples/machine/petlya-dlya-pugovicy.jpg',
           diagram: 'schemes/machine/07-petlya.svg',
-          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
         },
         {
           title: 'Пришивание пуговицы',
@@ -621,7 +587,6 @@
           params: 'Используйте лапку для пуговиц и отключите зубцы транспортёра.',
           photo: 'examples/machine/prishivanie-pugovicy.jpg',
           diagram: 'schemes/machine/08-pugovica.svg',
-          video: video('1SoYaIo_KBw', 'Видео: петли и пуговицы')
         }
       ]
     };
@@ -646,50 +611,6 @@
           aria-label="Увеличить изображение: ${alt}"
           referrerpolicy="no-referrer"
           onerror="this.onerror=null; this.alt='Изображение не найдено: ${name.replace(/'/g, '&#39;')}'; this.style.opacity='.25';">
-      `;
-    }
-
-    function videoMarkup(item) {
-      const currentVideo = item.video;
-
-      if (!currentVideo || currentVideo.id === 'zakruti') {
-        const target = currentVideo?.link ||
-          ('https://www.youtube.com/results?search_query=' + encodeURIComponent(item.title + ' как шить'));
-
-        return `
-          <div class="video-frame">
-            <div class="video-fallback">
-              <strong>Видеоурок для этого приёма</strong>
-              <span>Откройте источник и выберите видео по названию стежка.</span>
-            </div>
-          </div>
-          <div class="video-actions">
-            <span>Внешнее видео</span>
-            <a class="video-link" href="${target}" target="_blank" rel="noopener noreferrer">
-              ${currentVideo?.link ? 'Открыть урок ↗' : 'Найти на YouTube ↗'}
-            </a>
-          </div>
-        `;
-      }
-
-      const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(currentVideo.id);
-      const embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(currentVideo.id) + '?rel=0';
-
-      return `
-        <div class="video-frame">
-          <iframe
-            loading="lazy"
-            src="${embedUrl}"
-            title="${currentVideo.label}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="video-actions">
-          <span>${currentVideo.label}</span>
-          <a class="video-link" href="${watchUrl}" target="_blank" rel="noopener noreferrer">Открыть на YouTube ↗</a>
-        </div>
       `;
     }
 
@@ -719,10 +640,6 @@
                 <div class="figure-box">${imageMarkup(item.diagram, item.title + ' — схема')}</div>
                 <figcaption class="figure-caption">Схема</figcaption>
               </figure>
-            </div>
-            <div class="video">
-              <div class="figure-caption">ПОСМОТРЕТЬ ВЫПОЛНЕНИЕ</div>
-              ${videoMarkup(item)}
             </div>
           </div>
         </article>
