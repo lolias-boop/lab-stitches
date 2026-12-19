@@ -249,7 +249,71 @@
     }
     .reference-image {
       width: 100%; height: 100%; max-width: 100%; max-height: 100%;
-      min-width: 0; min-height: 0; display: block; object-fit: contain; background: #fbfaf7;
+      min-width: 0; min-height: 0; display: block; object-fit: contain;
+      background: #fbfaf7; cursor: zoom-in;
+    }
+    .reference-image:focus-visible {
+      outline: 3px solid #d69a5d;
+      outline-offset: -3px;
+    }
+    .image-modal[hidden] { display: none !important; }
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(25, 19, 15, .88);
+    }
+    .image-modal-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 96vw;
+      max-height: 94vh;
+      padding: 48px 16px 16px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 16px;
+      background: #fffdfa;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    .image-modal-preview {
+      display: block;
+      max-width: calc(96vw - 64px);
+      max-height: calc(94vh - 88px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .image-modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: #754d35;
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .image-modal-close:hover { background: #3d2a20; }
+    .image-modal-close:focus-visible {
+      outline: 3px solid #d69a5d;
+      outline-offset: 3px;
+    }
+    @media (max-width: 520px) {
+      .image-modal { padding: 10px; }
+      .image-modal-panel { max-width: 100%; max-height: 96vh; padding: 46px 8px 8px; }
+      .image-modal-preview { max-width: calc(100vw - 36px); max-height: calc(96vh - 66px); }
     }
     .figure-caption { font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
     .video { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -374,6 +438,19 @@
 
     <div id="empty" class="empty"><strong>Ничего не найдено</strong>Попробуйте другой запрос или очистите поиск.</div>
   </main>
+
+  <div
+    class="image-modal"
+    id="imageModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Просмотр изображения"
+    hidden>
+    <div class="image-modal-panel">
+      <button class="image-modal-close" id="imageModalClose" type="button" aria-label="Закрыть увеличенное изображение">×</button>
+      <img class="image-modal-preview" id="imageModalPreview" src="" alt="">
+    </div>
+  </div>
 
   <script>
     const video = (id, label, link = '') => ({ id, label, link });
@@ -564,6 +641,9 @@
           src="${source}"
           alt="${alt}"
           loading="lazy"
+          role="button"
+          tabindex="0"
+          aria-label="Увеличить изображение: ${alt}"
           referrerpolicy="no-referrer"
           onerror="this.onerror=null; this.alt='Изображение не найдено: ${name.replace(/'/g, '&#39;')}'; this.style.opacity='.25';">
       `;
@@ -650,6 +730,58 @@
     }
 
     Object.keys(data).forEach(render);
+
+    // Увеличенный просмотр фотографий и схем.
+    const imageModal = document.getElementById('imageModal');
+    const imageModalPreview = document.getElementById('imageModalPreview');
+    const imageModalClose = document.getElementById('imageModalClose');
+    let lastImageTrigger = null;
+    let previousBodyOverflow = '';
+
+    function openImageModal(image) {
+      if (!image || !image.src) return;
+      lastImageTrigger = image;
+      imageModalPreview.src = image.currentSrc || image.src;
+      imageModalPreview.alt = image.alt || 'Увеличенное изображение';
+      imageModal.hidden = false;
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      imageModalClose.focus();
+    }
+
+    function closeImageModal() {
+      if (imageModal.hidden) return;
+      imageModal.hidden = true;
+      imageModalPreview.src = '';
+      document.body.style.overflow = previousBodyOverflow;
+      if (lastImageTrigger) lastImageTrigger.focus();
+      lastImageTrigger = null;
+    }
+
+    document.addEventListener('click', event => {
+      const image = event.target.closest('.reference-image');
+      if (image) {
+        openImageModal(image);
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      const image = event.target.closest?.('.reference-image');
+      if (image && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openImageModal(image);
+        return;
+      }
+
+      if (event.key === 'Escape' && !imageModal.hidden) {
+        closeImageModal();
+      }
+    });
+
+    imageModalClose.addEventListener('click', closeImageModal);
+    imageModal.addEventListener('click', event => {
+      if (event.target === imageModal) closeImageModal();
+    });
 
     const search = document.getElementById('search');
     const clear = document.getElementById('clearSearch');
